@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 
 import re.forestier.edu.rpg.Archer;
 import re.forestier.edu.rpg.UpdatePlayer;
-import re.forestier.edu.rpg.player;
+import re.forestier.edu.rpg.Player;
 
 public class RPGClassTest {
     
@@ -63,7 +63,7 @@ public class RPGClassTest {
     @Test 
     @DisplayName ("Test getStats and legacy compatibility for Archer ")
     void testArcherCompatibility(){
-        player p = new player("Florian", "Ragnar le breton","Archer", 0, new ArrayList<>());
+        Player p = new Player("Florian", "Ragnar le breton","Archer", 0, new ArrayList<>());
         Archer archer = new Archer(1);
         assertEquals(UpdatePlayer.abilitiesPerTypeAndLevel().get("Archer"), archer.abilitiesPerTypeAndLevel());
         
