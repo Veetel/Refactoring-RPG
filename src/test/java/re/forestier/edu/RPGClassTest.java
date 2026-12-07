@@ -1,6 +1,6 @@
 package re.forestier.edu;
 
-import java.util.ArrayList;
+import java.util.HashMap;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import org.junit.jupiter.api.DisplayName;
@@ -8,7 +8,6 @@ import org.junit.jupiter.api.Test;
 
 import re.forestier.edu.rpg.Archer;
 import re.forestier.edu.rpg.UpdatePlayer;
-import re.forestier.edu.rpg.player;
 
 public class RPGClassTest {
     
@@ -66,9 +65,19 @@ public class RPGClassTest {
     @Test 
     @DisplayName ("Test getStats and legacy compatibility for Archer ")
     void testArcherCompatibility(){
-        player p = new player("Florian", "Ragnar le breton","ARCHER", 0, new ArrayList<>());
+
+        var legacyByLevel = UpdatePlayer.abilitiesPerTypeAndLevel().get("ARCHER");// extract info from legacy code
+        var expectedByLevel = new HashMap<Integer, HashMap<String, Integer>>(); // will contains the cumulative stats expected
+        var cumulativeStats = new HashMap<String, Integer>(); // used for keeping the cumulativestats
+        
+        for(int i = 1; i <= 5; i++){
+            cumulativeStats.putAll(legacyByLevel.get(i)); // add the changes to the cumulatives stats for each level
+            expectedByLevel.put(i,new HashMap<>(cumulativeStats)); // copy the stats for each level
+        }
+
         Archer archer = new Archer(1);
-        assertEquals(UpdatePlayer.abilitiesPerTypeAndLevel().get("ARCHER"), archer.abilitiesPerTypeAndLevel());
+
+        assertEquals(expectedByLevel, archer.abilitiesPerTypeAndLevel());
         
     }
     

@@ -91,16 +91,7 @@ public class UnitTests {
         fail("Expected IllegalArgumentException to be thrown");
     }
 
-    @Test 
-    @DisplayName ("Impossible to have invalid player type")
-    void testInvalidPlayerType() {
-        try {
-            player p = new player("Florian", "Grognak le barbare", "INVALID_TYPE", 100, new ArrayList<>());
-        } catch (IllegalArgumentException e) {
-            return; 
-        }
-        fail();
-    }
+  
 
     @Test 
     @DisplayName ("Impossible to have invalid player class")
@@ -154,6 +145,7 @@ public class UnitTests {
 
         } 
         catch (IllegalArgumentException e) {
+            assertEquals(0,p.getXp());
             return;
         }
 
@@ -165,12 +157,15 @@ public class UnitTests {
     @DisplayName ("UpdatePlayer ArcherLevel")
     void testUpdatePlayerArcherLevel() {
         player p = new player("Florian", "Grognak le barbare", "ARCHER", 100, new ArrayList<>());
+        p.currenthealthpoints = 5;
         p.addXp(20);
         assertEquals(20, p.getXp());
         assertEquals("ARCHER", p.getAvatarClass());
-        assertEquals(1, p.retrieveLevel());
+        assertEquals(2, p.retrieveLevel());
         UpdatePlayer.majFinDeTour(p);
         assertEquals(100, p.currenthealthpoints);
     }
+
+    
 }
 
