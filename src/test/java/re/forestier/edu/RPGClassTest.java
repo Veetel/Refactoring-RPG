@@ -3,7 +3,6 @@ package re.forestier.edu;
 import java.util.ArrayList;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -20,8 +19,12 @@ public class RPGClassTest {
         assertEquals("The Archer is a class that uses bow and arrows",archer.getClassDescription());
         assertEquals("INT : 1\nATK : 3\nDEF : 0\nCHA : 1\nALC : 0\nVIS : 3",archer.getStatsToString());
 
-        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> new Archer(0));
-        assertEquals("Level must be greater than 0", exception);
+        try{
+            new Archer(0);
+        } catch (IllegalArgumentException e) {
+            return;
+        }
+        throw new AssertionError("Expected IllegalArgumentException for level 0");
     }
 
     @Test
@@ -63,9 +66,9 @@ public class RPGClassTest {
     @Test 
     @DisplayName ("Test getStats and legacy compatibility for Archer ")
     void testArcherCompatibility(){
-        player p = new player("Florian", "Ragnar le breton","Archer", 0, new ArrayList<>());
+        player p = new player("Florian", "Ragnar le breton","ARCHER", 0, new ArrayList<>());
         Archer archer = new Archer(1);
-        assertEquals(UpdatePlayer.abilitiesPerTypeAndLevel().get("Archer"), archer.abilitiesPerTypeAndLevel());
+        assertEquals(UpdatePlayer.abilitiesPerTypeAndLevel().get("ARCHER"), archer.abilitiesPerTypeAndLevel());
         
     }
     
