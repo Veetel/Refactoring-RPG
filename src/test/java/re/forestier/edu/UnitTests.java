@@ -83,7 +83,12 @@ public class UnitTests {
         ArrayList<String> inventory = new ArrayList<>();
         inventory.add("Item 1");
         inventory.add("Item 1");
-        player p = new player("Florian", "Grognak le barbare", "ADVENTURER", 100, inventory);  
+        try {
+            player p = new player("Florian", "Grognak le barbare", "ADVENTURER", 100, inventory);  
+        } catch (IllegalArgumentException e) {
+            return;
+        }
+        fail("Expected IllegalArgumentException to be thrown");
     }
 
     @Test 
@@ -101,12 +106,24 @@ public class UnitTests {
     @DisplayName ("Impossible to have invalid player class")
     void testInvalidPlayerClass() {
         try {
-            player p = new player("Florian", "Grognak le barbare", "INVALID_CLASS", 100, new ArrayList<>());
+            player p = new player("Florian", "Grognak le barbare", null, 100, new ArrayList<>());
         } catch (IllegalArgumentException e) {
             return;
 
         }
         fail("Expected IllegalArgumentException to be thrown");
+    }
+    @Test 
+    @DisplayName("New Class treated correctly")
+    void test(){
+        try{
+
+            player p = new player("Florian","Gronak ","INCONNUE",100,new ArrayList<>());
+        }
+        catch(IllegalArgumentException e){
+            fail();
+        }
+        return;
     }
 
 

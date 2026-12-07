@@ -8,6 +8,6 @@ Capacités :
    INT : 2
 
 Inventaire :
-   Combat Edge : Well, that's an edge
+   Lookout Ring : Prevents surprise attacks
    Potion de soin
    Epée en bois
