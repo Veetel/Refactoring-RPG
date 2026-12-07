@@ -2,7 +2,6 @@ package re.forestier.edu.rpg;
 
 
 import java.util.HashMap;
-import java.util.Random;
 
 public class UpdatePlayer {
 
