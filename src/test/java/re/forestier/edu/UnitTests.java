@@ -37,35 +37,53 @@ public class UnitTests {
     @Test 
     @DisplayName ("Impossible to have negative health")
     void testNegativeHealth() {
-        player p = new player("Florian", "Grognak le barbare", "ADVENTURER", 100, new ArrayList<>());  
+        player p = new player("Florian", "Grognak le barbare", "ADVENTURER", 100, new ArrayList<>());
+        try {
+            p.removeHealth(200);
+        } catch (IllegalArgumentException e) {
+            return;
+        }
+        fail();
     }
     @Test 
     @DisplayName ("Impossible to have negative XP")
     void testNegativeXP() {
-        player p = new player("Florian", "Grognak le barbare", "ADVENTURER", 100, new ArrayList<>());  
+        player p = new player("Florian", "Grognak le barbare", "ADVENTURER", 100, new ArrayList<>());
+        try {
+            p.addXp(-20);
+        } catch (IllegalArgumentException e) {
+            return;
+        }
+        fail(); 
     }  
 
     @Test 
     @DisplayName ("Impossible to have negative level")
     void testNegativeLevel() {
-        player p = new player("Florian", "Grognak le barbare", "ADVENTURER", 100, new ArrayList<>());  
+        player p = new player("Florian", "Grognak le barbare", "ADVENTURER", 100, new ArrayList<>());
+          
     }
 
     @Test
     @DisplayName ("Impossible to have negative inventory size")
     void testNegativeInventorySize() {
-        player p = new player("Florian", "Grognak le barbare", "ADVENTURER", 100, new ArrayList<>());  
+        player p = new player("Florian", "Grognak le barbare", "ADVENTURER", 100, new ArrayList<>()); 
+         
     } 
 
     @Test 
     @DisplayName ("Impossible to have negative stats")
     void testNegativeStats() {
+ 
         player p = new player("Florian", "Grognak le barbare", "ADVENTURER", 100, new ArrayList<>());  
     }
     @Test
     @DisplayName ("Impossible to have duplicate items in inventory")
     void testDuplicateItemsInInventory() {
-        player p = new player("Florian", "Grognak le barbare", "ADVENTURER", 100, new ArrayList<>());  
+        ArrayList<String> inventory = new ArrayList<>();
+        inventory.add("Item 1");
+        inventory.add("Item 1");
+        player p = new player("Florian", "Grognak le barbare", "ADVENTURER", 100, inventory);  
     }
 
     @Test 

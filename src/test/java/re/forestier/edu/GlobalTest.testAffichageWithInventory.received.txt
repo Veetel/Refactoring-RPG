@@ -8,6 +8,6 @@ Capacités :
    INT : 2
 
 Inventaire :
-   Scroll of Stupidity : INT-2 when applied to an enemy
+   Combat Edge : Well, that's an edge
    Potion de soin
    Epée en bois
