@@ -26,6 +26,9 @@ public class player {
             return;
         }
 
+
+        verifyForAvailableConstruction(money, inventory, playerName, avatar_name, avatarClass);
+
         this.playerName = playerName;
         Avatar_name = avatar_name;
         AvatarClass = avatarClass;
@@ -45,8 +48,14 @@ public class player {
 
         money = Integer.parseInt(money.toString()) - amount;
     }
-    public void addMoney(int amount) {
+    public void addMoney(int amount) throws IllegalArgumentException {
         var value = Integer.valueOf(amount);
+        if(value == null) {
+            throw new IllegalArgumentException("Amount can't be null!");
+        }
+        if(value < 0) {
+            throw new IllegalArgumentException("Amount can't be negative!");
+        }
         money = money + (value != null ? value : 0);
     }
     public int retrieveLevel() {
@@ -96,6 +105,27 @@ public class player {
             return true;
         }
         return false;
+    }
+
+    private void verifyForAvailableConstruction ( int money, ArrayList<String> inventory, String playerName, String avatar_name, String avatarClass) throws IllegalArgumentException {
+                if (money < 0) {
+            throw new IllegalArgumentException("Money can't be negative!");
+        }
+        if (inventory == null) {
+            throw new IllegalArgumentException("Inventory can't be null!");
+        }
+        if (playerName == null || playerName.isEmpty()) {
+            throw new IllegalArgumentException("Player name can't be null or empty!");
+        }
+        if (avatar_name == null || avatar_name.isEmpty()) {
+            throw new IllegalArgumentException("Avatar name can't be null or empty!");
+        }
+        if (avatarClass == null || avatarClass.isEmpty()) {
+            throw new IllegalArgumentException("Avatar class can't be null or empty!");
+        }
+        if(!avatarClass.equals("ARCHER") && !avatarClass.equals("ADVENTURER") && !avatarClass.equals("DWARF")) {
+            throw new IllegalArgumentException("Avatar class must be one of the following: ARCHER, ADVENTURER, DWARF");
+        }
     }
     /*
     Ингредиенты:

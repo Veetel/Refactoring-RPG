@@ -8,6 +8,6 @@ Capacités :
    INT : 2
 
 Inventaire :
-   Rune Staff of Curse : May burn your ennemies... Or yourself. Who knows?
+   Scroll of Stupidity : INT-2 when applied to an enemy
    Potion de soin
    Epée en bois
