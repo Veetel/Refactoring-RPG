@@ -23,9 +23,7 @@ public class player {
     public HashMap<String, Integer> abilities;
     public ArrayList<String> inventory;
     public player(String playerName, String avatar_name, String avatarClass, int money, ArrayList<String> inventory) {
-        if (!avatarClass.equals("ARCHER") && !avatarClass.equals("ADVENTURER") && !avatarClass.equals("DWARF") ) {
-            return;
-        }
+
 
 
         verifyForAvailableConstruction(money, inventory, playerName, avatar_name, avatarClass);
@@ -134,6 +132,7 @@ public class player {
             throw new IllegalArgumentException("Avatar class can't be null or empty!");
         }
         if(!avatarClass.equals("ARCHER") && !avatarClass.equals("ADVENTURER") && !avatarClass.equals("DWARF")) {
+            throw new IllegalArgumentException("Avatar class must be one of the following: ARCHER, ADVENTURER, DWARF");
             
         }
     }

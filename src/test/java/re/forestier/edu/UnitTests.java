@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.is;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.fail;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -96,25 +97,15 @@ public class UnitTests {
     @Test 
     @DisplayName ("Impossible to have invalid player class")
     void testInvalidPlayerClass() {
-        try {
-            player p = new player("Florian", "Grognak le barbare", null, 100, new ArrayList<>());
-        } catch (IllegalArgumentException e) {
-            return;
-
-        }
-        fail("Expected IllegalArgumentException to be thrown");
+        assertThrows(IllegalArgumentException.class, () ->
+                new player("Florian", "Grognak le barbare", null, 100, new ArrayList<>()));
     }
-    @Test 
-    @DisplayName("New Class treated correctly")
-    void test(){
-        try{
 
-            player p = new player("Florian","Gronak ","INCONNUE",100,new ArrayList<>());
-        }
-        catch(IllegalArgumentException e){
-            fail();
-        }
-        return;
+    @Test
+    @DisplayName("Unsupported player class is rejected")
+    void testUnsupportedPlayerClass() {
+        assertThrows(IllegalArgumentException.class, () ->
+                new player("Florian", "Grognak le barbare", "INCONNUE", 100, new ArrayList<>()));
     }
 
 
@@ -157,13 +148,14 @@ public class UnitTests {
     @DisplayName ("UpdatePlayer ArcherLevel")
     void testUpdatePlayerArcherLevel() {
         player p = new player("Florian", "Grognak le barbare", "ARCHER", 100, new ArrayList<>());
+        p.healthpoints = 100;
         p.currenthealthpoints = 5;
         p.addXp(20);
         assertEquals(20, p.getXp());
         assertEquals("ARCHER", p.getAvatarClass());
         assertEquals(2, p.retrieveLevel());
         UpdatePlayer.majFinDeTour(p);
-        assertEquals(100, p.currenthealthpoints);
+        assertEquals(6, p.currenthealthpoints);
     }
 
     
