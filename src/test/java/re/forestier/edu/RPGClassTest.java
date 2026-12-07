@@ -6,8 +6,10 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import re.forestier.edu.rpg.Adventurer;
 import re.forestier.edu.rpg.Archer;
 import re.forestier.edu.rpg.UpdatePlayer;
+
 
 public class RPGClassTest {
     
@@ -80,7 +82,44 @@ public class RPGClassTest {
         assertEquals(expectedByLevel, archer.abilitiesPerTypeAndLevel());
         
     }
-    
 
+    @Test 
+    @DisplayName("Test the Adventurer class")
+    void testAdventurerClass() {
+        Adventurer adventurer = new re.forestier.edu.rpg.Adventurer(1);
+        assertEquals("Adventurer",adventurer.getClassName());
+        assertEquals("The default class for new player",adventurer.getClassDescription());
+        assertEquals("INT : 1\nATK : 3\nDEF : 1\nCHA : 2\nALC : 0\nVIS : 0",adventurer.getStatsToString());
+
+        try{
+            new re.forestier.edu.rpg.Adventurer(0);
+        } catch (IllegalArgumentException e) {
+            return;
+        }
+        throw new AssertionError("Expected IllegalArgumentException for level 0");
+    }
+    @Test 
+    @DisplayName("Test the Adventurer level up")
+    void testAdventurerLevelUp(){
+        
+    }
     
+    @Test
+    @DisplayName ("Test getStats and legacy compatibility for Adventurer ")
+    void testAdventurerCompatibility(){
+
+        var legacyByLevel = UpdatePlayer.abilitiesPerTypeAndLevel().get("ADVENTURER");// extract info from legacy code
+        var expectedByLevel = new HashMap<Integer, HashMap<String, Integer>>(); // will contains the cumulative stats expected
+        var cumulativeStats = new HashMap<String, Integer>(); // used for keeping the cumulativestats
+        
+        for(int i = 1; i <= 5; i++){
+            cumulativeStats.putAll(legacyByLevel.get(i)); // add the changes to the cumulatives stats for each level
+            expectedByLevel.put(i,new HashMap<>(cumulativeStats)); // copy the stats for each level
+        }
+
+        re.forestier.edu.rpg.Adventurer adventurer = new re.forestier.edu.rpg.Adventurer(1);
+
+        assertEquals(expectedByLevel, adventurer.abilitiesPerTypeAndLevel());
+
+    }
 }
