@@ -2,6 +2,7 @@ package re.forestier.edu.rpg;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Random;
 
 public class player {
@@ -89,6 +90,10 @@ public class player {
         this.xp += xp;
         int newLevel = retrieveLevel();
         UpdatePlayer updatePlayer = new UpdatePlayer();
+        
+        if(xp < 0) {
+            throw new IllegalArgumentException("XP can't be negative!");
+        }
 
         if (newLevel != currentLevel) {
             // Player leveled-up!
@@ -114,6 +119,10 @@ public class player {
         if (inventory == null) {
             throw new IllegalArgumentException("Inventory can't be null!");
         }
+
+        noDuplicateItemsInInventory(inventory);
+        
+    
         if (playerName == null || playerName.isEmpty()) {
             throw new IllegalArgumentException("Player name can't be null or empty!");
         }
@@ -126,6 +135,19 @@ public class player {
         if(!avatarClass.equals("ARCHER") && !avatarClass.equals("ADVENTURER") && !avatarClass.equals("DWARF")) {
             throw new IllegalArgumentException("Avatar class must be one of the following: ARCHER, ADVENTURER, DWARF");
         }
+    }
+
+    private void noDuplicateItemsInInventory(ArrayList<String> inventory) throws IllegalArgumentException {
+        if (inventory.size() != new ArrayList<>(new HashSet<>(inventory)).size()) {
+            throw new IllegalArgumentException("Inventory can't have duplicate items!");
+        }
+    }
+
+    public void removeHealth(int amount) throws IllegalArgumentException {
+        if (currenthealthpoints - amount < 0) {
+            throw new IllegalArgumentException("Player can't have a negative health!");
+        }
+        currenthealthpoints -= amount;
     }
     /*
     Ингредиенты:
