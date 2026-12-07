@@ -86,14 +86,15 @@ public class player {
 
 
     public boolean addXp( int xp) {
-        int currentLevel = retrieveLevel();
-        this.xp += xp;
-        int newLevel = retrieveLevel();
-        UpdatePlayer updatePlayer = new UpdatePlayer();
         
         if(xp < 0) {
             throw new IllegalArgumentException("XP can't be negative!");
         }
+        
+        int currentLevel = retrieveLevel();
+        this.xp += xp;
+        int newLevel = retrieveLevel();
+        UpdatePlayer updatePlayer = new UpdatePlayer();
 
         if (newLevel != currentLevel) {
             // Player leveled-up!
@@ -133,7 +134,7 @@ public class player {
             throw new IllegalArgumentException("Avatar class can't be null or empty!");
         }
         if(!avatarClass.equals("ARCHER") && !avatarClass.equals("ADVENTURER") && !avatarClass.equals("DWARF")) {
-            throw new IllegalArgumentException("Avatar class must be one of the following: ARCHER, ADVENTURER, DWARF");
+            
         }
     }
 
