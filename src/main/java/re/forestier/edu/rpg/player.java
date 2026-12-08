@@ -61,13 +61,7 @@ public class Player {
      * @throws IllegalArgumentException if the resulting balance is negative
      */
     public void removeMoney(int amount) {
-        if (money - amount < 0) {
-            throw new IllegalArgumentException(
-                    "Player can't have a negative money!"
-            );
-        }
-
-        money -= amount;
+        PlayerMoney.removeMoney(this, amount);
     }
 
     /**
@@ -77,11 +71,7 @@ public class Player {
      * @throws IllegalArgumentException if the amount is negative
      */
     public void addMoney(int amount) {
-        if (amount < 0) {
-            throw new IllegalArgumentException("Amount can't be negative!");
-        }
-
-        money += amount;
+        PlayerMoney.addMoney(this, amount);
     }
 
     /**
