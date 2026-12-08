@@ -111,12 +111,6 @@ public class Player {
      * @throws IllegalArgumentException if the resulting health is negative
      */
     public void removeHealth(int amount) {
-        if (currenthealthpoints - amount < 0) {
-            throw new IllegalArgumentException(
-                    "Player can't have a negative health!"
-            );
-        }
-
-        currenthealthpoints -= amount;
+        PlayerHealth.removeHealth(this, amount);
     }
 }
