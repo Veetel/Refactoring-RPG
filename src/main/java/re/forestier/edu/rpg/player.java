@@ -2,16 +2,12 @@ package re.forestier.edu.rpg;
 
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.Random;
 
 /**
  * A player of the RPG, identified by a name and an avatar.
  * Holds the player's money, health points, xp, abilities and inventory.
  */
 public class Player {
-
-    // xp needed to reach levels 2, 3, 4 and 5
-    private static final int[] LEVEL_THRESHOLDS = {10, 27, 57, 111};
 
     public String playerName;
     public String Avatar_name;
@@ -96,16 +92,7 @@ public class Player {
      * @return the level of the player, between 1 and 5
      */
     public int retrieveLevel() {
-        int level = 1;
-
-        for (int threshold : LEVEL_THRESHOLDS) {
-            // one level gained for each threshold reached
-            if (xp >= threshold) {
-                level++;
-            }
-        }
-
-        return level;
+        return PlayerProgression.retrieveLevel(this.xp);
     }
 
     /** @return the current xp of the player */
@@ -124,25 +111,7 @@ public class Player {
      * @throws IllegalArgumentException if the xp is negative
      */
     public boolean addXp(int xp) {
-        if (xp < 0) {
-            throw new IllegalArgumentException("XP can't be negative!");
-        }
-
-        int currentLevel = retrieveLevel();
-        this.xp += xp;
-        int newLevel = retrieveLevel();
-
-        if (newLevel == currentLevel) {
-            return false;
-        }
-
-        // Player leveled-up: give a random object
-        grantRandomItem();
-
-        // Upgrade abilities
-        updateAbilities(newLevel);
-
-        return true;
+        return PlayerProgression.addXp(this, xp);
     }
 
     /**
@@ -159,26 +128,5 @@ public class Player {
         }
 
         currenthealthpoints -= amount;
-    }
-
-    /** Adds a random object from UpdatePlayer's object list to the inventory. */
-    private void grantRandomItem() {
-        Random random = new Random();
-        int index = random.nextInt(UpdatePlayer.objectList.length);
-        inventory.add(UpdatePlayer.objectList[index]);
-    }
-
-    /**
-     * Applies the ability updates defined in UpdatePlayer for the reached level.
-     *
-     * @param level the reached level
-     */
-    private void updateAbilities(int level) {
-        HashMap<String, Integer> newAbilities =
-                UpdatePlayer.abilitiesPerTypeAndLevel()
-                        .get(AvatarClass)
-                        .get(level);
-
-        this.abilities.putAll(newAbilities);
     }
 }
