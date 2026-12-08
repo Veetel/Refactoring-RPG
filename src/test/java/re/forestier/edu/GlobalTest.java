@@ -23,6 +23,7 @@ public class GlobalTest {
     void testAffichageWithInventory() {
         Player player = new Player("Florian", "Gnognak le Barbare", "ADVENTURER", 200, new ArrayList<>());
         player.addXp( 20);
+        player.inventory.clear();
         player.inventory.add("Potion de soin");
         player.inventory.add("Epée en bois");
 
