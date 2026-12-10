@@ -36,9 +36,8 @@ public class Dwarf extends RPGClass {
     @Override 
     protected void updateStatsAfterLevelUp() {
         
-        int classLevel = super.getLevel();
 
-        switch(classLevel ){
+        switch(this.getLevel() ){
             case 2:
                 setDEF( 1);
                 setALC(5);
@@ -67,6 +66,6 @@ public class Dwarf extends RPGClass {
 
     @Override
     public String getClassDescription() {
-        return "The Dwarf is a class that excels in defense and strength";
+        return "The Dwarf is a class that excels in alchemy";
     }
 }
