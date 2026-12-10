@@ -59,15 +59,19 @@ public class Adventurer extends RPGClass {
             case 2:
                 setINT(2);
                 setCHA(3);
+                break;
 
             case 3:
                 setATK(5);
                 setALC(1);
+                break;
             case 4:
                 setDEF(3);
+                break;
             case 5:  
                 setVIS(1);
                 setDEF(4);
+                break;
         }
 
     }
