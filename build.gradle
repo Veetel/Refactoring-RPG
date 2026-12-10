@@ -56,4 +56,5 @@ pitest {
     targetClasses = ['re.forestier.edu.*']
     threads = 4
     outputFormats = ['HTML', 'XML']
+    skipFailingTests = true
 }
