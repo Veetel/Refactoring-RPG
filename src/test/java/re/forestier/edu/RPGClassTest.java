@@ -4,10 +4,12 @@ import java.util.HashMap;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
 import re.forestier.edu.rpg.Adventurer;
 import re.forestier.edu.rpg.Archer;
+import re.forestier.edu.rpg.Dwarf;
 import re.forestier.edu.rpg.UpdatePlayer;
 
 
@@ -122,4 +124,76 @@ public class RPGClassTest {
         assertEquals(expectedByLevel, adventurer.abilitiesPerTypeAndLevel());
 
     }
+
+     @Nested
+     class DwarfClassTest {
+        @Test
+        @DisplayName("Test the Dwarf class")
+        void testDwarfClass() {
+            Dwarf dwarf = new re.forestier.edu.rpg.Dwarf(1);
+            assertEquals("Dwarf", dwarf.getClassName());
+            assertEquals("The Dwarf is a class that excels in defense and strength", dwarf.getClassDescription());
+            assertEquals("INT : 1\nATK : 2\nDEF : 3\nCHA : 1\nALC : 0\nVIS : 0", dwarf.getStatsToString());
+
+            try {
+                new Dwarf(0);
+            } catch (IllegalArgumentException e) {
+                return;
+            }
+            throw new AssertionError("Expected IllegalArgumentException for level 0");
+        }
+
+
+        @Test
+        @DisplayName("Test getStats and legacy compatibility for Dwarf")
+        void testDwarfCompatibility() {
+            var legacyByLevel = UpdatePlayer.abilitiesPerTypeAndLevel().get("DWARF"); // extract info from legacy code
+            var expectedByLevel = new HashMap<Integer, HashMap<String, Integer>>(); // will contain the cumulative stats expected
+            var cumulativeStats = new HashMap<String, Integer>(); // used for keeping the cumulative stats 
+
+            for (int i = 1; i <= 5; i++) {
+                cumulativeStats.putAll(legacyByLevel.get(i)); // add the changes to the cumulative stats for each level
+                expectedByLevel.put(i, new HashMap<>(cumulativeStats)); // copy the stats for each level
+            }
+            assertEquals(expectedByLevel, new re.forestier.edu.rpg.Dwarf(1).abilitiesPerTypeAndLevel());
+    
+        }
+
+
+        @Test
+        @DisplayName("Test Dwarf level up")
+        void testDwarfLevelUp() {
+            Dwarf dwarf = new re.forestier.edu.rpg.Dwarf(1);
+            assertEquals("INT : 1\nATK : 3\nDEF : 0\nCHA : 0\nALC : 4\nVIS : 0", dwarf.getStatsToString());    
+
+            dwarf.levelUp(); // level 2
+            assertEquals("INT : 1\nATK : 2\nDEF : 1\nCHA : 1\nALC : 5\nVIS : 0", dwarf.getStatsToString());
+
+            dwarf.levelUp(); // level 3
+            assertEquals("INT : 1\nATK : 4\nDEF : 1\nCHA : 1\nALC : 5\nVIS : 0", dwarf.getStatsToString()); 
+
+            dwarf.levelUp(); // level 4
+            assertEquals("INT : 1\nATK : 4\nDEF : 2\nCHA : 1\nALC : 5\nVIS : 0", dwarf.getStatsToString()); 
+
+            dwarf.levelUp(); // level 5
+            assertEquals("INT : 1\nATK : 4\nDEF : 2\nCHA : 1\nALC : 5\nVIS : 0", dwarf.getStatsToString()); 
+        }   
+    }
+
+    @Test
+    void mustPreserveLevelAfterReset() {
+        Dwarf dwarf = new Dwarf(3);
+
+        var expectedStats = UpdatePlayer.abilitiesPerTypeAndLevel().get("DWARF");
+        var abilities = dwarf.abilitiesPerTypeAndLevel(); // populate level history
+        assertEquals(expectedStats.get(3), abilities); // check compatibility with legacy code
+
+        
+        dwarf.reset();
+        assertEquals(expectedStats.get(1), dwarf.getStats()); // check that reset works correctly
+    }
+
+    
+
+
 }
