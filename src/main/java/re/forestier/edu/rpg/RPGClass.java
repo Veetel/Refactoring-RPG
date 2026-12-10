@@ -6,7 +6,10 @@ import java.util.HashMap;
  * Abstract class representing a character class in the RPG. All attributes are
  * private and can only be accessed through the API provided by this class.
  * Subclasses can access them through the protected getters and setters.
- * The {@link #getStats()} method is provided for legacy implementations.
+ * The {@link #getLegacyStats()} method is provided for legacy implementations.
+ * 
+ * We assume that the legacy code was sometimes bugged and had duplicated abilities at different levels with the same stats.
+ * The {@link #abilitiesPerTypeAndLevel()} method returns only the abilities that have non-zero values at each level (as the legacy code) , which is a more accurate representation of the character's progression.
  */
 abstract class RPGClass {
 
@@ -69,6 +72,23 @@ abstract class RPGClass {
      * Returns the character attributes indexed by their codes.
      * The level is not included in this collection.
      *
+     * @return a new map for legacy code containing INT, ATK, DEF, CHA, ALC, and VIS
+     */
+    private HashMap<String, Integer> getLegacyStats() {
+        HashMap<String, Integer> stats = new HashMap<>();
+        if(this.getINT() > 0 ) stats.put("INT", this.INT);
+        if(this.getATK() > 0 ) stats.put("ATK", this.ATK);
+        if(this.getDEF() > 0 ) stats.put("DEF", this.DEF);
+        if(this.getCHA() > 0 ) stats.put("CHA", this.CHA);
+        if(this.getALC() > 0 ) stats.put("ALC", this.ALC);
+        if(this.getVIS() > 0 ) stats.put("VIS", this.VIS);
+        return stats;
+    }
+
+    /**
+     * Returns the character attributes indexed by their codes.
+     * The level is not included in this collection.
+     *
      * @return a new map containing INT, ATK, DEF, CHA, ALC, and VIS
      */
     public HashMap<String, Integer> getStats() {
@@ -87,7 +107,7 @@ abstract class RPGClass {
      * @return a hashMap to coincide with legacy implementation of updarte player
      *  
      */
-    public HashMap<Integer, HashMap<String,Integer>> abilitiesPerTypeAndLevel(){
+    public HashMap<Integer, HashMap<String,Integer>> Cumulative1AbilitiesPerTypeAndLevel(){
         HashMap<Integer, HashMap<String,Integer>> result = new HashMap<>();
         int originalLevel = this.level;
 
@@ -110,6 +130,50 @@ abstract class RPGClass {
             }
         }
 
+        return result;
+    }
+
+    /**
+     * Returns a HashMap containing the abilities of this character class at each level. 
+     * This method is designed to be compatible with legacy code that expects a cumulative representation of abilities.
+     * The method temporarily resets the character to level 1, collects the abilities for each level, and then restores the character to its original level.
+     * <b>Note:</b> The returned HashMap contains only the abilities that have non-zero values at each level and in the legacy code, some of abilities was set twice and appeared in the HashMap at different levels with the same Stats.
+     * Here, we assume that it was a bug in the legacy code and we will return only the abilities that have non-zero values at each level.
+     * @return 
+     */
+    public HashMap<Integer, HashMap<String,Integer>> abilitiesPerTypeAndLevel(){
+        
+        int originalLevel = this.level;
+        
+
+        HashMap<Integer, HashMap<String,Integer>> result = new HashMap<>();
+        try {
+            reset();
+            result.put(1,getLegacyStats());
+            HashMap<String, Integer> previousStats = getLegacyStats();
+
+            for(int currentLevel = 2 ; currentLevel <= 5 ; currentLevel++){
+                levelUp();
+
+                HashMap<String, Integer> currentStats = getLegacyStats();
+                HashMap<String, Integer> levelChanges = new HashMap<>();
+
+                for(String ability :currentStats.keySet()){
+                    int currentValue = currentStats.get(ability);
+                    int previousValue = previousStats.getOrDefault(ability, 0);
+                    if(currentValue != previousValue && currentValue > 0){
+                        levelChanges.put(ability,currentValue);
+                    }
+                }
+                result.put(currentLevel,levelChanges);
+                previousStats = currentStats;
+            }
+        } finally {
+            reset();
+            for (int currentLevel = 1; currentLevel < originalLevel; currentLevel++) {
+                levelUp();
+            }
+        }
         return result;
     }
 
