@@ -1,0 +1,17 @@
+# Joueur Gnognak le Barbare
+
+Joué par **Florian**
+
+## Progression
+
+* **Niveau :** 1
+* **XP totale :** 0
+
+## Capacités
+
+* **VIS :** 3
+* **ATK :** 3
+* **CHA :** 1
+* **INT :** 1
+
+## Inventaire

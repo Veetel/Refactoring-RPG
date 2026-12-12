@@ -23,17 +23,41 @@ public class Affichage {
                 .append(")");
 
         result.append("\n\nCapacités :");
-        player.abilities.forEach((name, level) ->
-                result.append("\n   ")
-                        .append(name)
-                        .append(" : ")
-                        .append(level)
-        );
+        player.abilities.forEach((name, level) -> result.append("\n   ")
+                .append(name)
+                .append(" : ")
+                .append(level));
 
         result.append("\n\nInventaire :");
-        player.inventory.forEach(item ->
-                result.append("\n   ").append(item)
-        );
+        player.inventory.forEach(item -> result.append("\n   ").append(item));
+
+        return result.toString();
+    }
+
+    /**
+     * Formats the player's details as Markdown.
+     *
+     * @param player the player to display
+     * @return the player's identity, level, abilities and inventory in Markdown
+     */
+    public static String afficherJoueurMarkdown(Player player) {
+        StringBuilder result = new StringBuilder();
+
+        result.append("# Joueur ").append(player.Avatar_name);
+        result.append("\n\nJoué par **").append(player.playerName).append("**");
+
+        result.append("\n\n## Progression\n");
+        result.append("\n* **Niveau :** ").append(player.retrieveLevel());
+        result.append("\n* **XP totale :** ").append(player.getXp());
+
+        result.append("\n\n## Capacités\n");
+        player.abilities.forEach((name, level) -> result.append("\n* **")
+                .append(name)
+                .append(" :** ")
+                .append(level));
+
+        result.append("\n\n## Inventaire\n");
+        player.inventory.forEach(item -> result.append("\n* ").append(item));
 
         return result.toString();
     }
