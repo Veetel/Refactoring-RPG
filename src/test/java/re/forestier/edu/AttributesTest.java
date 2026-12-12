@@ -61,6 +61,9 @@ public class AttributesTest {
             
             assertThrows(IllegalArgumentException.class , ()-> attributes.decrementAttribute(AttributeEnum.ATK, -5)); // This should throw an exception since we cannot decrease by a negative amount
         }
+
+
+      
     }
 
     
