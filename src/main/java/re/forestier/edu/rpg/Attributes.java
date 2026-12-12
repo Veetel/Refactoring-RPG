@@ -21,12 +21,21 @@ public class Attributes {
 
 
     public void  increaseAttribute(AttributeEnum attribute, int amount) {
+        if (amount < 0) {
+            throw new IllegalArgumentException("Amount to increase cannot be negative");
+        }
         int currentValue = attributes.get(attribute);
         int newValue = currentValue + amount;
         attributes.put(attribute, newValue);
     }
 
     public void decrementAttribute(AttributeEnum attribute, int amount) {
+        if (amount < 0) {
+            throw new IllegalArgumentException("Amount to decrement cannot be negative");
+        }
+        if (attributes.get(attribute) - amount < 0) {
+            throw new IllegalArgumentException("Attribute value cannot go below zero");
+        }
         int currentValue = attributes.get(attribute);
         int newValue = currentValue - amount;
         attributes.put(attribute, newValue);
