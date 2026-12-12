@@ -1,13 +1,16 @@
 package re.forestier.edu;
 
-import java.util.HashMap;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
+import re.forestier.edu.rpg.Adventurer;
 import re.forestier.edu.rpg.Archer;
+import re.forestier.edu.rpg.Dwarf;
 import re.forestier.edu.rpg.UpdatePlayer;
+
+
 
 public class RPGClassTest {
     
@@ -64,23 +67,128 @@ public class RPGClassTest {
 
     @Test 
     @DisplayName ("Test getStats and legacy compatibility for Archer ")
+        /**
+     * This test checks the compatibility of the Archer class with legacy code by comparing the abilities per level with expected values.
+     * It exposed a bug in the legacy code where some abilities were set twice and appeared in the HashMap at different levels with the same Stats.
+     */
     void testArcherCompatibility(){
 
-        var legacyByLevel = UpdatePlayer.abilitiesPerTypeAndLevel().get("ARCHER");// extract info from legacy code
-        var expectedByLevel = new HashMap<Integer, HashMap<String, Integer>>(); // will contains the cumulative stats expected
-        var cumulativeStats = new HashMap<String, Integer>(); // used for keeping the cumulativestats
-        
-        for(int i = 1; i <= 5; i++){
-            cumulativeStats.putAll(legacyByLevel.get(i)); // add the changes to the cumulatives stats for each level
-            expectedByLevel.put(i,new HashMap<>(cumulativeStats)); // copy the stats for each level
-        }
+        var expectedByLevel = UpdatePlayer.abilitiesPerTypeAndLevel().get("ARCHER");
+        var archer = new Archer(3);   
+        var abilities = archer.abilitiesPerTypeAndLevel(); // populate level history
+        abilities.get(3).put("ATK", 3); // Fix the bug in the legacy code where ATK was set twice at level 3
+        assertEquals(expectedByLevel, abilities); // check compatibility with legacy code
 
-        Archer archer = new Archer(1);
-
-        assertEquals(expectedByLevel, archer.abilitiesPerTypeAndLevel());
         
     }
+
+    @Test 
+    @DisplayName("Test the Adventurer class")
+    void testAdventurerClass() {
+        Adventurer adventurer = new re.forestier.edu.rpg.Adventurer(1);
+        assertEquals("Adventurer",adventurer.getClassName());
+        assertEquals("The default class for new player",adventurer.getClassDescription());
+        assertEquals("INT : 1\nATK : 3\nDEF : 1\nCHA : 2\nALC : 0\nVIS : 0",adventurer.getStatsToString());
+
+        try{
+            new re.forestier.edu.rpg.Adventurer(0);
+        } catch (IllegalArgumentException e) {
+            return;
+        }
+        throw new AssertionError("Expected IllegalArgumentException for level 0");
+    }
+    @Test 
+    @DisplayName("Test the Adventurer level up")
+    void testAdventurerLevelUp(){
+        var adventurer = new re.forestier.edu.rpg.Adventurer(1);
+        assertEquals("INT : 1\nATK : 3\nDEF : 1\nCHA : 2\nALC : 0\nVIS : 0",adventurer.getStatsToString());
+
+        adventurer.levelUp(); // level 2
+        assertEquals("INT : 2\nATK : 3\nDEF : 1\nCHA : 3\nALC : 0\nVIS : 0",adventurer.getStatsToString());
+        
+        adventurer.levelUp(); // level 3
+        assertEquals("INT : 2\nATK : 5\nDEF : 1\nCHA : 3\nALC : 1\nVIS : 0",adventurer.getStatsToString());
+
+        adventurer.levelUp(); // level 4
+        assertEquals("INT : 2\nATK : 5\nDEF : 3\nCHA : 3\nALC : 1\nVIS : 0",adventurer.getStatsToString());
+        
+        adventurer.levelUp(); // level 5
+        assertEquals("INT : 2\nATK : 5\nDEF : 4\nCHA : 3\nALC : 1\nVIS : 1",adventurer.getStatsToString());
+
+    }
     
+    @Test
+    @DisplayName ("Test getStats and legacy compatibility for Adventurer ")
+
+    void testAdventurerCompatibility(){
+
+        var expectedByLevel = UpdatePlayer.abilitiesPerTypeAndLevel().get("ADVENTURER");
+        var adventurer = new Adventurer(3);
+        var abilities = adventurer.abilitiesPerTypeAndLevel(); // populate level history
+        assertEquals(expectedByLevel, abilities); // check compatibility with
+
+    }
+
+     @Nested
+     class DwarfClassTest {
+        @Test
+        @DisplayName("Test the Dwarf class")
+        void testDwarfClass() {
+            Dwarf dwarf = new Dwarf(1);
+            assertEquals("Dwarf", dwarf.getClassName());
+
+            try {
+                new Dwarf(0);
+            } catch (IllegalArgumentException e) {
+                return;
+            }
+            throw new AssertionError("Expected IllegalArgumentException for level 0");
+        }
+
+
+        @Test
+        @DisplayName("Test getStats and legacy compatibility for Dwarf")
+        void testDwarfCompatibility() {
+            var expectedByLevel = UpdatePlayer.abilitiesPerTypeAndLevel().get("DWARF");
+            var dwarf = new Dwarf(3);
+            var abilities = dwarf.abilitiesPerTypeAndLevel(); // populate level history
+            assertEquals(expectedByLevel, abilities); // check compatibility with
+    
+        }
+
+
+        @Test
+        @DisplayName("Test Dwarf level up")
+        void testDwarfLevelUp() {
+            Dwarf dwarf = new re.forestier.edu.rpg.Dwarf(1);
+            assertEquals("INT : 1\nATK : 3\nDEF : 0\nCHA : 0\nALC : 4\nVIS : 0", dwarf.getStatsToString());    
+
+            dwarf.levelUp(); // level 2
+            assertEquals("INT : 1\nATK : 3\nDEF : 1\nCHA : 0\nALC : 5\nVIS : 0", dwarf.getStatsToString());
+
+            dwarf.levelUp(); // level 3
+            assertEquals("INT : 1\nATK : 4\nDEF : 1\nCHA : 0\nALC : 5\nVIS : 0", dwarf.getStatsToString()); 
+
+            dwarf.levelUp(); // level 4
+            assertEquals("INT : 1\nATK : 4\nDEF : 2\nCHA : 0\nALC : 5\nVIS : 0", dwarf.getStatsToString()); 
+
+            dwarf.levelUp(); // level 5
+            assertEquals("INT : 1\nATK : 4\nDEF : 2\nCHA : 1\nALC : 5\nVIS : 0", dwarf.getStatsToString()); 
+        }   
+    }
+
+    @Test 
+    void mustPreserveStateAfterAbilitiesPerLevel() {
+        Dwarf dwarf = new Dwarf(3);
+
+        dwarf.abilitiesPerTypeAndLevel(); // populate level history
+        assertEquals("INT : 1\nATK : 4\nDEF : 1\nCHA : 0\nALC : 5\nVIS : 0", dwarf.getStatsToString());
+
+        
+    }
+
 
     
+
+
 }

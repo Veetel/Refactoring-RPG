@@ -25,8 +25,8 @@ public class UpdatePlayer {
         adventurerMap.put(1, adventurerLevel1);
 
         HashMap<String, Integer> adventurerLevel2 = new HashMap<>();
-        adventurerLevel1.put("INT", 2);
-        adventurerLevel1.put("CHA", 3);
+        adventurerLevel2.put("INT", 2);//bugged should be in adventurerLevel2
+        adventurerLevel2.put("CHA", 3); //bugged should be in adventurerLevel2
         adventurerMap.put(2, adventurerLevel2);
 
         HashMap<String, Integer> adventurerLevel3 = new HashMap<>();
