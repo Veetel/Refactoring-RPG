@@ -19,6 +19,12 @@ import re.forestier.edu.rpg.Adventurer;
 import re.forestier.edu.rpg.Dwarf;
 import re.forestier.edu.rpg.RPGClass;
 
+/**
+ * 
+ * UnitTests use the engineering software lesson (of Fichant Gwendoline) convention
+ * assertThrow = cannot name
+ * assertEquals = must name
+ */
 public class UnitTests {
 
     // Maximum carrying weight used by these tests, in grams (10 kg).
@@ -34,77 +40,77 @@ public class UnitTests {
     @DisplayName("Player creation and validation")
     class PlayerValidationTests {
         @Test
-        @DisplayName("Sample test")
-        void testPlayerName() {
+        @DisplayName("Must create a player with the provided name")
+        void mustCreatePlayerWithName() {
             Player player = new Player("Florian", "Grognak le barbare",new Adventurer(1), 100, new Inventory(TEST_MAX_WEIGHT));
             assertThat(player.playerName, is("Florian"));
         }
 
         @Test
-        @DisplayName("Impossible to start with negative money")
-        void testNegativeInitialMoney() {
+        @DisplayName("Cannot create a player with negative initial money")
+        void cannotCreatePlayerWithNegativeInitialMoney() {
             assertThrows(IllegalArgumentException.class,
                     () ->  new Player("Florian", "Grognak le barbare", new Archer(1), -1, new Inventory(TEST_MAX_WEIGHT)));
         }
 
         @Test
-        @DisplayName("Starting with zero money is allowed")
-        void testZeroInitialMoney() {
+        @DisplayName("Must allow zero initial money")
+        void mustAllowZeroInitialMoney() {
             Player p = new Player("Florian", "Grognak le barbare", new Archer(1), 0, new Inventory(TEST_MAX_WEIGHT));
             assertEquals(0, p.money.intValue());
         }
 
         @Test
-        @DisplayName("Impossible to have a null inventory")
-        void testNullInventory() {
+        @DisplayName("Cannot create a player with a null inventory")
+        void cannotCreatePlayerWithNullInventory() {
             assertThrows(IllegalArgumentException.class, () -> new Player("Florian", "Grognak", new Archer(1), 100, null));
         }
 
         @Test
-        @DisplayName("Impossible to have a null player name")
-        void testNullPlayerName() {
+        @DisplayName("Cannot create a player with a null player name")
+        void cannotCreatePlayerWithNullPlayerName() {
             assertThrows(IllegalArgumentException.class,
                     () -> new Player(null, "Grognak", new Archer(1), 100, new Inventory(TEST_MAX_WEIGHT)));
         }
 
         @Test
-        @DisplayName("Impossible to have a null avatar name")
-        void testNullAvatarName() {
+        @DisplayName("Cannot create a player with a null avatar name")
+        void cannotCreatePlayerWithNullAvatarName() {
             assertThrows(IllegalArgumentException.class,
                     () -> new Player("Florian", null, new Archer(1), 100, new Inventory(TEST_MAX_WEIGHT)));
         }
 
         @Test
-        @DisplayName("Impossible to have an empty avatar name")
-        void testEmptyAvatarName() {
+        @DisplayName("Cannot create a player with an empty avatar name")
+        void cannotCreatePlayerWithEmptyAvatarName() {
             assertThrows(IllegalArgumentException.class,
                     () -> new Player("Florian", "", new Archer(1), 100, new Inventory(TEST_MAX_WEIGHT)));
         }
 
         @Test
-        @DisplayName("Impossible to have an empty avatar class")
-        void testEmptyAvatarClass() {
+        @DisplayName("Cannot create a player with a null avatar class")
+        void cannotCreatePlayerWithNullAvatarClass() {
             assertThrows(IllegalArgumentException.class,
                     () -> new Player("Florian", "Grognak", null, 100, new Inventory(TEST_MAX_WEIGHT)));
         }
 
         @Test
-        @DisplayName("Impossible to have invalid player class")
-        void testInvalidPlayerClass() {
+        @DisplayName("Cannot create a player with a null class")
+        void cannotCreatePlayerWithNullClass() {
             assertThrows(IllegalArgumentException.class,
                     () -> new Player("Florian", "Grognak le barbare", null, 100, new Inventory(TEST_MAX_WEIGHT)));
         }
 
         @Test
-        @DisplayName("Unsupported player class is rejected")
-        void testUnsupportedPlayerClass() {
+        @DisplayName("Cannot create a player with an unsupported class")
+        void cannotCreatePlayerWithUnsupportedClass() {
             assertThrows(IllegalArgumentException.class,
                     () -> new Player("Florian", "Grognak le barbare", null, 100, new Inventory(TEST_MAX_WEIGHT)));
         }
 
         @Test
-        @DisplayName("Impossible to have invalid player name")
-        void testInvalidPlayerName() {
+        @DisplayName("Must reject an invalid player name")
+        void mustRejectInvalidPlayerName() {
             try {
                 new Player("", "Grognak le barbare", new Adventurer(1), 100, new Inventory(TEST_MAX_WEIGHT));
             } catch (IllegalArgumentException e) {
@@ -119,8 +125,8 @@ public class UnitTests {
     @DisplayName("Money operations")
     class MoneyTests {
         @Test
-        @DisplayName("Impossible to have negative money")
-        void testNegativeMoney() {
+        @DisplayName("Must reject removing more money than available")
+        void mustRejectExcessiveMoneyRemoval() {
             Player p = new Player("Florian", "Grognak le barbare", new Adventurer(1), 100, new Inventory(TEST_MAX_WEIGHT));
 
             try {
@@ -132,40 +138,40 @@ public class UnitTests {
         }
 
         @Test
-        @DisplayName("Add money")
-        void testAddMoney() {
+        @DisplayName("Must add money")
+        void mustAddMoney() {
             Player p = newPlayer(new Archer(1), 100);
             p.addMoney(20);
             assertEquals(120, p.money.intValue());
         }
 
         @Test
-        @DisplayName("Add zero money")
-        void testAddZeroMoney() {
+        @DisplayName("Must keep the balance unchanged when adding zero money")
+        void mustKeepBalanceWhenAddingZeroMoney() {
             Player p = new Player("Florian", "Grognak le barbare", new Archer(1), 100, new Inventory(TEST_MAX_WEIGHT));
             p.addMoney(0);
             assertEquals(100, p.money.intValue());
         }
 
         @Test
-        @DisplayName("Impossible to add negative money")
-        void testAddNegativeMoney() {
+        @DisplayName("Cannot add negative money")
+        void cannotAddNegativeMoney() {
             Player p = new Player("Florian", "Grognak le barbare", new Archer(1), 100, new Inventory(TEST_MAX_WEIGHT));
             assertThrows(IllegalArgumentException.class, () -> p.addMoney(-1));
             assertEquals(100, p.money.intValue());
         }
 
         @Test
-        @DisplayName("Remove money")
-        void testRemoveMoney() {
+        @DisplayName("Must remove money")
+        void mustRemoveMoney() {
             Player p = new Player("Florian", "Grognak le barbare", new Archer(1), 100, new Inventory(TEST_MAX_WEIGHT));
             p.removeMoney(20);
             assertEquals(80, p.money.intValue());
         }
 
         @Test
-        @DisplayName("Remove all money")
-        void testRemoveAllMoney() {
+        @DisplayName("Must allow removing the full balance")
+        void mustAllowRemovingFullBalance() {
             Player p = new Player("Florian", "Grognak le barbare", new Archer(1), 100, new Inventory(TEST_MAX_WEIGHT));
             p.removeMoney(100);
             assertEquals(0, p.money.intValue());
@@ -177,8 +183,8 @@ public class UnitTests {
     @DisplayName("Health operations")
     class HealthTests {
         @Test
-        @DisplayName("Impossible to have negative health")
-        void testNegativeHealth() {
+        @DisplayName("Must reject removing more health than current")
+        void mustRejectExcessiveHealthRemoval() {
             Player p = new Player("Florian", "Grognak le barbare", new Adventurer(1), 100, new Inventory(TEST_MAX_WEIGHT));
             try {
                 p.removeHealth(200);
@@ -189,8 +195,8 @@ public class UnitTests {
         }
 
         @Test
-        @DisplayName("Remove health")
-        void testRemoveHealth() {
+        @DisplayName("Must remove health")
+        void mustRemoveHealth() {
             Player p = new Player("Florian", "Grognak le barbare", new Archer(1), 100, new Inventory(TEST_MAX_WEIGHT));
             p.currenthealthpoints = 50;
             p.removeHealth(20);
@@ -198,8 +204,8 @@ public class UnitTests {
         }
 
         @Test
-        @DisplayName("Remove all health")
-        void testRemoveAllHealth() {
+        @DisplayName("Must allow removing all health")
+        void mustAllowRemovingAllHealth() {
             Player p = new Player("Florian", "Grognak le barbare", new Archer(1), 100, new Inventory(TEST_MAX_WEIGHT));
             p.currenthealthpoints = 50;
             p.removeHealth(50);
@@ -212,8 +218,8 @@ public class UnitTests {
     @DisplayName("Experience and progression")
     class ProgressionTests {
         @Test
-        @DisplayName("Impossible to have negative XP")
-        void testNegativeXP() {
+        @DisplayName("Must reject negative XP")
+        void mustRejectNegativeXp() {
             Player p = new Player("Florian", "Grognak le barbare", new Adventurer(1), 100, new Inventory(TEST_MAX_WEIGHT));
             try {
                 p.addXp(-20);
@@ -224,16 +230,16 @@ public class UnitTests {
         }
 
         @Test
-        @DisplayName("Addxp problem")
-        void testAddXp() {
+        @DisplayName("Must add XP")
+        void mustAddXp() {
             Player p = new Player("Florian", "Grognak le barbare", new Adventurer(1), 100, new Inventory(TEST_MAX_WEIGHT));
             p.addXp(20);
             assertEquals(20, p.getXp());
         }
 
         @Test
-        @DisplayName("Addxp negative problem")
-        void testAddXpNegative() {
+        @DisplayName("Must reject a negative XP gain")
+        void mustRejectNegativeXpGain() {
             Player p = new Player("Florian", "Grognak le barbare", new Adventurer(1), 100, new Inventory(TEST_MAX_WEIGHT));
             try {
                 p.addXp(-20);
@@ -248,15 +254,15 @@ public class UnitTests {
         }
 
         @Test
-        @DisplayName("Impossible to have negative level")
-        void testNegativeLevel() {
+        @DisplayName("Must reject a negative level")
+        void mustRejectNegativeLevel() {
             Player p = new Player("Florian", "Grognak le barbare", new Adventurer(1), 100, new Inventory(TEST_MAX_WEIGHT));
 
         }
 
         @Test
-        @DisplayName("Add XP without leveling up")
-        void testAddXpWithoutLevelUp() {
+        @DisplayName("Must not level up below the XP threshold")
+        void mustNotLevelUpBelowThreshold() {
             Player p = new Player("Florian", "Grognak le barbare", new Archer(1), 100, new Inventory(TEST_MAX_WEIGHT));
             assertFalse(p.addXp(9));
             assertEquals(9, p.getXp());
@@ -265,8 +271,8 @@ public class UnitTests {
         }
 
         @Test
-        @DisplayName("Add zero XP")
-        void testAddZeroXp() {
+        @DisplayName("Must not level up when adding zero XP")
+        void mustNotLevelUpWhenAddingZeroXp() {
             Player p = new Player("Florian", "Grognak le barbare", new Archer(1), 100, new Inventory(TEST_MAX_WEIGHT));
             assertFalse(p.addXp(0));
             assertEquals(0, p.getXp());
@@ -274,8 +280,8 @@ public class UnitTests {
         }
 
         @Test
-        @DisplayName("Reach level 2 at exactly 10 XP")
-        void testLevel2Threshold() {
+        @DisplayName("Must reach level 2 at exactly 10 XP")
+        void mustReachLevel2At10Xp() {
             Player p = new Player("Florian", "Grognak le barbare", new Archer(1), 100, new Inventory(TEST_MAX_WEIGHT));
             assertEquals(true, p.addXp(10));
             assertEquals(2, p.retrieveLevel());
@@ -285,8 +291,8 @@ public class UnitTests {
         }
 
         @Test
-        @DisplayName("Reach level 3 at exactly 27 XP")
-        void testLevel3Threshold() {
+        @DisplayName("Must reach level 3 at exactly 27 XP")
+        void mustReachLevel3At27Xp() {
             Player p = new Player("Florian", "Grognak le barbare", new Archer(1), 100, new Inventory(TEST_MAX_WEIGHT));
             p.addXp(26);
             assertEquals(2, p.retrieveLevel());
@@ -296,8 +302,8 @@ public class UnitTests {
         }
 
         @Test
-        @DisplayName("Reach level 4 at exactly 57 XP")
-        void testLevel4Threshold() {
+        @DisplayName("Must reach level 4 at exactly 57 XP")
+        void mustReachLevel4At57Xp() {
             Player p = new Player("Florian", "Grognak le barbare", new Archer(1), 100, new Inventory(TEST_MAX_WEIGHT));
             p.addXp(56);
             assertEquals(3, p.retrieveLevel());
@@ -308,8 +314,8 @@ public class UnitTests {
         }
 
         @Test
-        @DisplayName("Reach level 5 at exactly 111 XP")
-        void testLevel5Threshold() {
+        @DisplayName("Must reach level 5 at exactly 111 XP")
+        void mustReachLevel5At111Xp() {
             Player p = new Player("Florian", "Grognak le barbare", new Archer(1), 100, new Inventory(TEST_MAX_WEIGHT));
             p.addXp(110);
             assertEquals(4, p.retrieveLevel());
@@ -320,8 +326,8 @@ public class UnitTests {
         }
 
         @Test
-        @DisplayName("Maximum level stays at 5")
-        void testMaximumLevel() {
+        @DisplayName("Must remain at level 5 after further XP")
+        void mustRemainAtLevel5AfterFurtherXp() {
             Player p = new Player("Florian", "Grognak le barbare", new Archer(1), 100, new Inventory(TEST_MAX_WEIGHT));
             p.addXp(111);
             assertFalse(p.addXp(20));
@@ -331,8 +337,8 @@ public class UnitTests {
         }
 
         @Test
-        @DisplayName("Leveling up with a full inventory preserves progression")
-        void testLevelUpWithFullInventory() {
+        @DisplayName("Must preserve progression with a full inventory")
+        void mustProgressWithFullInventory() {
             Player p = new Player("Florian", "Grognak le barbare", new Archer(1), 100, new Inventory(0));
 
             assertEquals(true, p.addXp(10));
@@ -349,15 +355,15 @@ public class UnitTests {
     @DisplayName("Inventory and sales")
     class InventoryTests {
         @Test
-        @DisplayName("Impossible to have negative inventory size")
-        void testNegativeInventorySize() {
+        @DisplayName("Must reject a negative inventory capacity")
+        void mustRejectNegativeInventoryCapacity() {
             Player p = new Player("Florian", "Grognak le barbare", new Adventurer(1), 100, new Inventory(TEST_MAX_WEIGHT));
 
         }
 
         @Test
-        @DisplayName("Impossible to have duplicate items in inventory")
-        void testDuplicateItemsInInventory() {
+        @DisplayName("Must reject duplicate items in inventory")
+        void mustRejectDuplicateInventoryItems() {
             Inventory inventory = new Inventory(TEST_MAX_WEIGHT);
             inventory.addItem(new Item("Item 1", "", 100, 10));
             inventory.addItem(new Item("Item 1", "", 100, 10));
@@ -370,8 +376,8 @@ public class UnitTests {
         }
 
         @Test
-        @DisplayName("Player rejects an item exceeding inventory capacity")
-        void testPlayerInventoryCapacity() {
+        @DisplayName("Must reject an item exceeding inventory capacity")
+        void mustRejectItemAboveInventoryCapacity() {
             Player p = new Player("Florian", "Grognak le barbare", new Archer(1), 100, new Inventory(100));
             Item item = new Item("Sword", "", 101, 20);
 
@@ -380,8 +386,8 @@ public class UnitTests {
         }
 
         @Test
-        @DisplayName("Sell an inventory item")
-        void testSellItem() {
+        @DisplayName("Must sell an item from the inventory")
+        void mustSellInventoryItem() {
             Player p = new Player("Florian", "Grognak le barbare", new Archer(1), 100, new Inventory(TEST_MAX_WEIGHT));
             Item item = new Item("Potion", "", 250, 20);
             p.addItem(item);
@@ -393,8 +399,8 @@ public class UnitTests {
         }
 
         @Test
-        @DisplayName("Selling an absent item leaves the player unchanged")
-        void testSellAbsentItem() {
+        @DisplayName("Must leave the player unchanged when selling an absent item")
+        void mustLeavePlayerUnchangedWhenSellingAbsentItem() {
             Player p = new Player("Florian", "Grognak le barbare", new Archer(1), 100, new Inventory(0));
             Item ownedItem = new Item("Sword", "", 750, 30);
             p.addItem(ownedItem);
@@ -407,8 +413,8 @@ public class UnitTests {
         }
 
         @Test
-        @DisplayName("An item cannot be sold twice after removal")
-        void testSellItemTwice() {
+        @DisplayName("Must not sell an item twice")
+        void mustNotSellAnItemTwice() {
             Player p = new Player("Florian", "Grognak le barbare", new Archer(1), 100, new Inventory(TEST_MAX_WEIGHT));
             Item item = new Item("Potion", "", 250, 20);
             p.addItem(item);
@@ -420,8 +426,8 @@ public class UnitTests {
         }
 
         @Test
-        @DisplayName("Impossible to sell a null item")
-        void testSellNullItem() {
+        @DisplayName("Cannot sell a null item")
+        void cannotSellNullItem() {
             Player p = new Player("Florian", "Grognak le barbare", new Archer(1), 100, new Inventory(TEST_MAX_WEIGHT));
 
             assertThrows(IllegalArgumentException.class, () -> p.sell(null));
@@ -429,8 +435,8 @@ public class UnitTests {
         }
 
         @Test
-        @DisplayName("An overflowing sale preserves money and inventory")
-        void testSellMoneyOverflow() {
+        @DisplayName("Cannot sell an item when credit would overflow")
+        void cannotSellWhenCreditWouldOverflow() {
             Player p = new Player("Florian", "Grognak le barbare", new Archer(1), 100, new Inventory(0));
             Item item = new Item("Potion", "", 250, 20);
             p.addItem(item);
@@ -447,15 +453,15 @@ public class UnitTests {
     @DisplayName("RPG classes and stats")
     class RpgClassTests {
         @Test
-        @DisplayName("Impossible to have negative stats")
-        void testNegativeStats() {
+        @DisplayName("Must reject negative stats")
+        void mustRejectNegativeStats() {
 
             Player p = new Player("Florian", "Grognak le barbare", new Adventurer(1), 100, new Inventory(TEST_MAX_WEIGHT));
         }
 
         @Test
-        @DisplayName("Create a Dwarf")
-        void testDwarfClass() {
+        @DisplayName("Must create a player with the Dwarf class")
+        void mustCreatePlayerWithDwarfClass() {
             Player p = new Player("Florian", "Grognak", new Dwarf(1), 100, new Inventory(TEST_MAX_WEIGHT));
             assertEquals("DWARF", p.getAvatarClass());
             assertEquals(4, p.abilities.get("ALC").intValue());
@@ -467,8 +473,8 @@ public class UnitTests {
     @DisplayName("End-of-turn update")
     class EndOfTurnTests {
         @Test
-        @DisplayName("UpdatePlayer ArcherLevel")
-        void testUpdatePlayerArcherLevel() {
+        @DisplayName("Must update Archer health at end of turn")
+        void mustUpdateArcherAtEndOfTurn() {
             Player p = new Player("Florian", "Grognak le barbare", new Archer(1), 100, new Inventory(TEST_MAX_WEIGHT));
             p.healthpoints = 100;
             p.currenthealthpoints = 5;

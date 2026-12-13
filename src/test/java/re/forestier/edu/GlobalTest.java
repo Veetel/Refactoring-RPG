@@ -1,6 +1,7 @@
 package re.forestier.edu;
 
 import static org.approvaltests.Approvals.verify;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import re.forestier.edu.rpg.Affichage;
@@ -15,7 +16,8 @@ public class GlobalTest {
     private static final int TEST_MAX_WEIGHT = 10_000;
 
     @Test
-    void testAffichageBase() {
+    @DisplayName("Must display a player as text")
+    void mustDisplayPlayerAsText() {
         Player player = new Player("Florian", "Gnognak le Barbare", new Adventurer(1), 200, new Inventory(TEST_MAX_WEIGHT));
         player.addXp(20);
         for (Item item : player.inventory.getItems()) {
@@ -26,7 +28,8 @@ public class GlobalTest {
     }
 
     @Test
-    void testAffichageWithInventory() {
+    @DisplayName("Must display a player with inventory as text")
+    void mustDisplayPlayerWithInventoryAsText() {
         Player player = new Player("Florian", "Gnognak le Barbare", new Adventurer(1), 200, new Inventory(TEST_MAX_WEIGHT));
         player.addXp(20);
         for (Item item : player.inventory.getItems()) {
@@ -39,7 +42,8 @@ public class GlobalTest {
     }
 
     @Test
-    void testAffichageMarkdownBase() {
+    @DisplayName("Must display a player as Markdown")
+    void mustDisplayPlayerAsMarkdown() {
         Player player = new Player(
                 "Florian", "Gnognak le Barbare",
                 new Archer(1), 200, new Inventory(TEST_MAX_WEIGHT));
@@ -48,7 +52,8 @@ public class GlobalTest {
     }
 
     @Test
-    void testAffichageMarkdownWithInventory() {
+    @DisplayName("Must display a player with inventory as Markdown")
+    void mustDisplayPlayerWithInventoryAsMarkdown() {
         Player player = new Player(
                 "Florian", "Gnognak le Barbare",
                 new Archer(1), 200, new Inventory(TEST_MAX_WEIGHT));
