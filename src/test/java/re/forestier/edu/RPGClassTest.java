@@ -206,6 +206,7 @@ public class RPGClassTest {
         @Test
         @DisplayName("Test Goblin level up")
         void testGoblinLevelUp() {
+            Goblin goblin = new Goblin(1);
             assertEquals("INT : 2\nATK : 2\nDEF : 0\nCHA : 0\nALC : 1\nVIS : 0", goblin.getStatsToString());
 
             goblin.levelUp(); // level 2
@@ -228,20 +229,17 @@ public class RPGClassTest {
             var abilities = goblin.abilitiesPerTypeAndLevel();
             assertEquals(4, abilities.get(5).get("ALC"));
             assertEquals("INT : 2\nATK : 3\nDEF : 0\nCHA : 0\nALC : 4\nVIS : 1", goblin.getStatsToString());
+        }
+
+        @Test 
+        void mustPreserveStateAfterAbilitiesPerLevel() {
+            Dwarf dwarf = new Dwarf(3);
+
+            dwarf.abilitiesPerTypeAndLevel(); // populate level history
+            assertEquals("INT : 1\nATK : 4\nDEF : 1\nCHA : 0\nALC : 5\nVIS : 0", dwarf.getStatsToString());
+
+            
+        }
+
     }
-
-    @Test 
-    void mustPreserveStateAfterAbilitiesPerLevel() {
-        Dwarf dwarf = new Dwarf(3);
-
-        dwarf.abilitiesPerTypeAndLevel(); // populate level history
-        assertEquals("INT : 1\nATK : 4\nDEF : 1\nCHA : 0\nALC : 5\nVIS : 0", dwarf.getStatsToString());
-
-        
-    }
-
-
-    
-
-
 }
