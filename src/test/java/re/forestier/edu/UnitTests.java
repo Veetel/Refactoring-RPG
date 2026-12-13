@@ -16,6 +16,7 @@ import re.forestier.edu.rpg.Player;
 import re.forestier.edu.rpg.Inventory;
 import re.forestier.edu.rpg.Item;
 import re.forestier.edu.rpg.Archer;
+import re.forestier.edu.rpg.AttributeEnum;
 import re.forestier.edu.rpg.Adventurer;
 import re.forestier.edu.rpg.Dwarf;
 import re.forestier.edu.rpg.RPGClass;
@@ -125,6 +126,14 @@ public class UnitTests {
     @Nested
     @DisplayName("Money operations")
     class MoneyTests {
+                
+        @Test
+        @DisplayName("Cannot remove money with a negative amount")
+        void cannotRemoveMoneyWithNegativeAmount() {
+            Player p = new Player("Florian", "Grognak le barbare", new Adventurer(1), 100, new Inventory(TEST_MAX_WEIGHT));
+            assertThrows(IllegalArgumentException.class, () -> p.removeMoney(-1));
+        }
+
         @Test
         @DisplayName("Must reject removing more money than available")
         void mustRejectExcessiveMoneyRemoval() {
@@ -183,6 +192,14 @@ public class UnitTests {
     @Nested
     @DisplayName("Health operations")
     class HealthTests {
+
+        @Test
+        @DisplayName("Cannot remove health with a negative amount")
+        void cannotRemoveHealthWithNegativeAmount() {
+            Player p = new Player("Florian", "Grognak le barbare", new Adventurer(1), 100, new Inventory(TEST_MAX_WEIGHT));
+            assertThrows(IllegalArgumentException.class, () -> p.removeHealth(-1));
+        }
+
         @Test
         @DisplayName("Must reject removing more health than current")
         void mustRejectExcessiveHealthRemoval() {
@@ -256,9 +273,10 @@ public class UnitTests {
 
         @Test
         @DisplayName("Must reject a negative level")
-        void mustRejectNegativeLevel() {
-            Player p = new Player("Florian", "Grognak le barbare", new Adventurer(1), 100, new Inventory(TEST_MAX_WEIGHT));
-
+        void cannotCreateWithNegativeLevel() {
+            assertThrows(IllegalArgumentException.class ,()-> new Player("Florian", "Grognak le barbare", new Adventurer(-1), 100, new Inventory(TEST_MAX_WEIGHT)));
+            assertThrows(IllegalArgumentException.class ,()-> new Player("Florian", "Grognak le barbare", new Archer(-1), 100, new Inventory(TEST_MAX_WEIGHT)));
+            assertThrows(IllegalArgumentException.class ,()-> new Player("Florian", "Grognak le barbare", new Dwarf(-1), 100, new Inventory(TEST_MAX_WEIGHT)));
         }
 
         @Test
@@ -355,10 +373,11 @@ public class UnitTests {
     @Nested
     @DisplayName("Inventory and sales")
     class InventoryTests {
+
         @Test
         @DisplayName("Must reject a negative inventory capacity")
-        void mustRejectNegativeInventoryCapacity() {
-            Player p = new Player("Florian", "Grognak le barbare", new Adventurer(1), 100, new Inventory(TEST_MAX_WEIGHT));
+        void cannotHavetNegativeInventoryCapacity() {
+            assertThrows(IllegalArgumentException.class , () ->  new Player("Florian", "Grognak le barbare", new Adventurer(1), 100, new Inventory(-1)));
 
         }
 
@@ -454,12 +473,7 @@ public class UnitTests {
     @Nested
     @DisplayName("RPG classes and stats")
     class RpgClassTests {
-        @Test
-        @DisplayName("Must reject negative stats")
-        void mustRejectNegativeStats() {
 
-            Player p = new Player("Florian", "Grognak le barbare", new Adventurer(1), 100, new Inventory(TEST_MAX_WEIGHT));
-        }
 
         @Test
         @DisplayName("Must create a player with the Dwarf class")

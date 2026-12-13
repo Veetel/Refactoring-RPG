@@ -44,9 +44,7 @@ public class Player {
         this.AvatarClass = avatarClass;
         this.money = money;
         this.inventory = inventory;
-        this.abilities = UpdatePlayer.abilitiesPerTypeAndLevel()
-                .get(getAvatarClass())
-                .get(1);
+        this.abilities = this.AvatarClass.abilitiesPerTypeAndLevel().get(this.AvatarClass.getLevel());
     }
 
     /** @return the avatar class name in the legacy uppercase format */
