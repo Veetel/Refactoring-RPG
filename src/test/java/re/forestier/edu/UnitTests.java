@@ -5,6 +5,7 @@ import static org.hamcrest.Matchers.is;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.fail;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
@@ -401,9 +402,9 @@ public class UnitTests {
         @Test
         @DisplayName("Must leave the player unchanged when selling an absent item")
         void mustLeavePlayerUnchangedWhenSellingAbsentItem() {
-            Player p = new Player("Florian", "Grognak le barbare", new Archer(1), 100, new Inventory(0));
+            Player p = new Player("Florian", "Grognak le barbare", new Archer(1), 100, new Inventory(750));
             Item ownedItem = new Item("Sword", "", 750, 30);
-            p.addItem(ownedItem);
+            assertTrue(p.addItem(ownedItem));
 
             assertFalse(p.sell(new Item("Potion", "", 250, 20)));
             assertEquals(100, p.money.intValue());
@@ -437,12 +438,13 @@ public class UnitTests {
         @Test
         @DisplayName("Cannot sell an item when credit would overflow")
         void cannotSellWhenCreditWouldOverflow() {
-            Player p = new Player("Florian", "Grognak le barbare", new Archer(1), 100, new Inventory(0));
+            int initialBalance = Integer.MAX_VALUE - 10;
+            Player p = new Player("Florian", "Grognak le barbare", new Archer(1), initialBalance, new Inventory(250));
             Item item = new Item("Potion", "", 250, 20);
-            p.addItem(item);
+            assertTrue(p.addItem(item));
 
             assertThrows(ArithmeticException.class, () -> p.sell(item));
-            assertEquals(Integer.MAX_VALUE, p.money.intValue());
+            assertEquals(initialBalance, p.money.intValue());
             assertEquals(1, p.inventory.getItems().size());
             assertEquals(item, p.inventory.getItems().get(0));
         }
