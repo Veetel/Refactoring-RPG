@@ -10,6 +10,9 @@ import java.util.HashMap;
  * 
  * We assume that the legacy code was sometimes bugged and had duplicated abilities at different levels with the same stats.
  * The {@link #abilitiesPerTypeAndLevel()} method returns only the abilities that have non-zero values at each level (as the legacy code) , which is a more accurate representation of the character's progression.
+ *
+ * <b> Warning:</b> The {@link #abilitiesPerTypeAndLevel()} method is designed to be compatible with legacy code that expects a cumulative representation of abilities. It temporarily resets the character to level 1, collects the abilities for each level, and then restores the character to its original level.
+ * if you implement a new RPGClass, you should override the abilitiesPerTypeAndLevel() method to return only the abilities that have non-zero values at each level. 
  */
 public abstract class RPGClass {
 
@@ -65,20 +68,17 @@ public abstract class RPGClass {
      * @return a new map for legacy code containing INT, ATK, DEF, CHA, ALC, and VIS
      */
     private HashMap<String, Integer> getLegacyStats() {
-        HashMap<String, Integer> stats = new HashMap<>();
-        if(this.getINT() > 0 ) stats.put("INT", this.attributes.seeAttribute(AttributeEnum.INT));
-        if(this.getATK() > 0 ) stats.put("ATK", this.attributes.seeAttribute(AttributeEnum.ATK));
-        if(this.getDEF() > 0 ) stats.put("DEF", this.attributes.seeAttribute(AttributeEnum.DEF));
-        if(this.getCHA() > 0 ) stats.put("CHA", this.attributes.seeAttribute(AttributeEnum.CHA));
-        if(this.getALC() > 0 ) stats.put("ALC", this.attributes.seeAttribute(AttributeEnum.ALC));
-        if(this.getVIS() > 0 ) stats.put("VIS", this.attributes.seeAttribute(AttributeEnum.VIS));
+        HashMap<String, Integer> stats = getStats();
+        stats.entrySet().removeIf(entry -> entry.getValue() <= 0);
         return stats;
     }
 
     /**
      * Returns the character attributes indexed by their codes.
      * The level is not included in this collection.
-     *
+     * <b>Note:</b> The returned HashMap contains only the abilities that have non-zero values at each level and in the legacy code, some of abilities was set twice and appeared in the HashMap at different levels with the same Stats.
+     * Here, we assume that it was a bug in the legacy code and we will return only the abilities that have non-zero values at each level.
+     * and if you implement a new RPGClass, you should override the abilitiesPerTypeAndLevel() method to return only the abilities that have non-zero values at each level.
      * @return a new map containing INT, ATK, DEF, CHA, ALC, and VIS
      */
     public HashMap<String, Integer> getStats() {
@@ -170,7 +170,7 @@ public abstract class RPGClass {
     /**
      * Restores this character to level 1 and its class-specific starting stats.
      */
-    public final void reset() {
+    public void reset() {
         this.level = 1;
         this.attributes.reset();
         initializeBaseStats();
