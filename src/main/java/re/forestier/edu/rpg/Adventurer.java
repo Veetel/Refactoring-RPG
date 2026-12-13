@@ -27,6 +27,9 @@ public class Adventurer extends RPGClass {
 
     }
 
+    /**
+     * Private constructor to prevent instantiation without specifying a level.
+     */
     private Adventurer() {
         super();
     }
