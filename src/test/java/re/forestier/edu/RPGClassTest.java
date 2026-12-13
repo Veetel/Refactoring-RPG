@@ -9,6 +9,7 @@ import re.forestier.edu.rpg.UpdatePlayer;
 import re.forestier.edu.rpg.Archer;
 import re.forestier.edu.rpg.Adventurer;
 import re.forestier.edu.rpg.Dwarf;
+import re.forestier.edu.rpg.Goblin;
 
 
 
@@ -176,6 +177,57 @@ public class RPGClassTest {
             dwarf.levelUp(); // level 5
             assertEquals("INT : 1\nATK : 4\nDEF : 2\nCHA : 1\nALC : 5\nVIS : 0", dwarf.getStatsToString()); 
         }   
+    }
+    @Nested
+    public class GoblinClassTest {
+        @Test
+        @DisplayName("Test the Goblin class")
+        void testGoblinClass() {
+            Goblin goblin = new Goblin(1);
+            assertEquals("Goblin", goblin.getClassName());
+
+            try {
+                new Goblin(0);
+            } catch (IllegalArgumentException e) {
+                return;
+            }
+            throw new AssertionError("Expected IllegalArgumentException for level 0");
+        }
+
+        @Test
+        @DisplayName("Test getStats and legacy compatibility for Goblin")
+        void testGoblinCompatibility() {
+            var expectedByLevel = UpdatePlayer.abilitiesPerTypeAndLevel().get("GOBLIN");
+            var goblin = new Goblin(3);
+            var abilities = goblin.abilitiesPerTypeAndLevel(); // populate level history
+            assertEquals(expectedByLevel, abilities); // check compatibility with
+        }
+
+        @Test
+        @DisplayName("Test Goblin level up")
+        void testGoblinLevelUp() {
+            assertEquals("INT : 2\nATK : 2\nDEF : 0\nCHA : 0\nALC : 1\nVIS : 0", goblin.getStatsToString());
+
+            goblin.levelUp(); // level 2
+            assertEquals("INT : 2\nATK : 3\nDEF : 0\nCHA : 0\nALC : 4\nVIS : 0", goblin.getStatsToString());
+
+            goblin.levelUp(); // level 3
+            assertEquals("INT : 2\nATK : 3\nDEF : 0\nCHA : 0\nALC : 4\nVIS : 1", goblin.getStatsToString());
+
+            goblin.levelUp(); // level 4
+            assertEquals("INT : 2\nATK : 3\nDEF : 1\nCHA : 0\nALC : 4\nVIS : 1", goblin.getStatsToString());
+
+            goblin.levelUp(); // level 5
+            assertEquals("INT : 2\nATK : 3\nDEF : 2\nCHA : 0\nALC : 4\nVIS : 1", goblin.getStatsToString());
+        }                   
+        
+        @Test
+        @DisplayName("Reset and level history preserve the Goblin's current level")
+        void testGoblinResetAndLevelHistory() {
+            Goblin goblin = new Goblin(3);
+            var abilities = goblin.abilitiesPerTypeAndLevel();
+            assertEquals(4, abilities.get(5).get("ALC"));
+            assertEquals("INT : 2\nATK : 3\nDEF : 0\nCHA : 0\nALC : 4\nVIS : 1", goblin.getStatsToString());
     }
 
     @Test 
