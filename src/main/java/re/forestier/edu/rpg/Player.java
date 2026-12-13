@@ -123,4 +123,30 @@ public class Player {
     public boolean addItem(Item item) {
         return inventory.addItem(item);
     }
+
+    /**
+     * Sells one occurrence of an item owned by the player.
+     * The item is removed and its value is added to the player's money.
+     *
+     * @param item the item instance to sell; must not be null
+     * @return true if sold, false if the item is absent
+     * @throws IllegalArgumentException if item is null
+     * @throws ArithmeticException      if the resulting balance exceeds
+     *                                  Integer.MAX_VALUE
+     */
+    public boolean sell(Item item) {
+        if (item == null) {
+            throw new IllegalArgumentException("Item can't be null!");
+        }
+
+        if (!inventory.getItems().contains(item)) {
+            return false;
+        }
+
+        int newBalance = Math.addExact(money, item.getValue());
+        inventory.removeItem(item);
+        money = newBalance;
+
+        return true;
+    }
 }

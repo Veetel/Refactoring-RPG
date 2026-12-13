@@ -380,4 +380,66 @@ public class UnitTests {
         assertEquals(0, p.inventory.getItems().size());
     }
 
+    @Test
+    @DisplayName("Sell an inventory item")
+    void testSellItem() {
+        Player p = newPlayer("ARCHER", 100);
+        Item item = new Item("Potion", "", 250, 20);
+        p.addItem(item);
+
+        assertEquals(true, p.sell(item));
+        assertEquals(120, p.money.intValue());
+        assertEquals(0, p.inventory.getItems().size());
+        assertEquals(0, p.inventory.getCurrentWeight());
+    }
+
+    @Test
+    @DisplayName("Selling an absent item leaves the player unchanged")
+    void testSellAbsentItem() {
+        Player p = newPlayer("ARCHER", 100);
+        Item ownedItem = new Item("Sword", "", 750, 30);
+        p.addItem(ownedItem);
+
+        assertFalse(p.sell(new Item("Potion", "", 250, 20)));
+        assertEquals(100, p.money.intValue());
+        assertEquals(1, p.inventory.getItems().size());
+        assertEquals(ownedItem, p.inventory.getItems().get(0));
+        assertEquals(750, p.inventory.getCurrentWeight());
+    }
+
+    @Test
+    @DisplayName("An item cannot be sold twice after removal")
+    void testSellItemTwice() {
+        Player p = newPlayer("ARCHER", 100);
+        Item item = new Item("Potion", "", 250, 20);
+        p.addItem(item);
+
+        assertEquals(true, p.sell(item));
+        assertFalse(p.sell(item));
+        assertEquals(120, p.money.intValue());
+        assertEquals(0, p.inventory.getItems().size());
+    }
+
+    @Test
+    @DisplayName("Impossible to sell a null item")
+    void testSellNullItem() {
+        Player p = newPlayer("ARCHER", 100);
+
+        assertThrows(IllegalArgumentException.class, () -> p.sell(null));
+        assertEquals(100, p.money.intValue());
+    }
+
+    @Test
+    @DisplayName("An overflowing sale preserves money and inventory")
+    void testSellMoneyOverflow() {
+        Player p = newPlayer("ARCHER", Integer.MAX_VALUE);
+        Item item = new Item("Potion", "", 250, 20);
+        p.addItem(item);
+
+        assertThrows(ArithmeticException.class, () -> p.sell(item));
+        assertEquals(Integer.MAX_VALUE, p.money.intValue());
+        assertEquals(1, p.inventory.getItems().size());
+        assertEquals(item, p.inventory.getItems().get(0));
+    }
+
 }
