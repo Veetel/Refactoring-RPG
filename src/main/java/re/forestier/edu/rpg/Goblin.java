@@ -1,4 +1,5 @@
 package re.forestier.edu.rpg;
+import java.util.HashMap;
 
 /**
  * 
@@ -7,7 +8,7 @@ package re.forestier.edu.rpg;
  */
 public class Goblin extends RPGClass {
 
-    int ATF;
+    private int ATF;
 
     public Goblin(int level) {
         super();
@@ -55,8 +56,11 @@ public class Goblin extends RPGClass {
         }
     }
 
-    void setATF(int ATF) {
-        this.ATF = ATF;
+    private void setATF(int value) {
+        if (value < 0) {
+            throw new IllegalArgumentException("ATF cannot be negative");
+        }
+        this.ATF = value;
     }
 
     @Override
@@ -78,6 +82,18 @@ public class Goblin extends RPGClass {
                "ALC : " + getALC() + "\n" +
                "VIS : " + getVIS() + "\n" +
                "ATF : " + this.ATF;
+    }
+    @Override
+    public void reset() {
+        super.reset();
+        this.ATF = 0;
+    }
+
+    @Override
+    public HashMap<String,Integer>getStats(){
+        HashMap<String,Integer> stats = super.getStats();
+        stats.put("ATF", this.ATF);
+        return stats;
     }
     
 }
