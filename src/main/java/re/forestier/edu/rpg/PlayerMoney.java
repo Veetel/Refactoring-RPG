@@ -21,6 +21,9 @@ final class PlayerMoney {
                     "Player can't have a negative money!"
             );
         }
+        if (amount < 0) {
+            throw new IllegalArgumentException("Amount can't be negative!");
+        }
 
         player.money -= amount;
     }

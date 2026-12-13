@@ -21,6 +21,9 @@ final class PlayerHealth {
                     "Player can't have a negative health!"
             );
         }
+        if (amount < 0) {
+            throw new IllegalArgumentException("Amount can't be negative!");
+        }
 
         player.currenthealthpoints -= amount;
     }
