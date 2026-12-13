@@ -1,5 +1,6 @@
 package re.forestier.edu;
 import re.forestier.edu.rpg.Affichage;
+import re.forestier.edu.rpg.Dwarf;
 import re.forestier.edu.rpg.Player;
 import re.forestier.edu.rpg.Inventory;
 
@@ -8,7 +9,7 @@ public class Main {
     // Maximum carrying weight for the example player, in grams (10 kg).
     private static final int EXAMPLE_MAX_WEIGHT = 10_000;
     public static void main(String[] args) {
-        Player firstPlayer = new Player("Florian", "Ruzberg de Rivehaute", "DWARF", 200, new Inventory(EXAMPLE_MAX_WEIGHT));
+        Player firstPlayer = new Player("Florian", "Ruzberg de Rivehaute", new Dwarf(1), 200, new Inventory(EXAMPLE_MAX_WEIGHT));
         firstPlayer.addMoney(400);
 
         firstPlayer.addXp( 15);

@@ -15,7 +15,7 @@ final class PlayerValidator {
      */
     static void validate(
             int money, Inventory inventory, String playerName,
-            String avatar_name, String avatarClass) {
+            String avatar_name, RPGClass avatarClass) {
 
         if (money < 0) {
             throw new IllegalArgumentException("Money can't be negative!");
@@ -37,17 +37,22 @@ final class PlayerValidator {
                     "Avatar name can't be null or empty!");
         }
 
-        if (avatarClass == null || avatarClass.isEmpty()) {
+        if (avatarClass == null) {
             throw new IllegalArgumentException(
                     "Avatar class can't be null or empty!");
         }
 
-        if (!avatarClass.equals("ARCHER")
-                && !avatarClass.equals("ADVENTURER")
-                && !avatarClass.equals("DWARF")) {
+        if (!(avatarClass instanceof Archer)
+                && !(avatarClass instanceof Adventurer)
+                && !(avatarClass instanceof Dwarf)) {
             throw new IllegalArgumentException(
                     "Avatar class must be one of the following: "
                             + "ARCHER, ADVENTURER, DWARF");
+        }
+
+        if (avatarClass.getLevel() != 1) {
+            throw new IllegalArgumentException(
+                    "Avatar class must be at level 1 when creating a player!");
         }
     }
 

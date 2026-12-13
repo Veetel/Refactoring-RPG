@@ -1,6 +1,7 @@
 package re.forestier.edu.rpg;
 
 import java.util.HashMap;
+import java.util.Locale;
 
 /**
  * A player of the RPG, identified by a name and an avatar.
@@ -10,7 +11,7 @@ public class Player {
 
     public String playerName;
     public String Avatar_name;
-    private final String AvatarClass;
+    private final RPGClass AvatarClass;
 
     public Integer money;
 
@@ -26,13 +27,13 @@ public class Player {
      *
      * @param playerName  the name of the player; can't be null or empty
      * @param avatar_name the name of the avatar; can't be null or empty
-     * @param avatarClass the class of the avatar (ADVENTURER, ARCHER, DWARF)
+     * @param avatarClass the avatar's RPG class, initially at level 1
      * @param money       the amount of money the player has; must be non-negative
      * @param inventory   the player's inventory; can't be null or contain
      *                    duplicates
      * @throws IllegalArgumentException if a constructor argument is invalid
      */
-    public Player(String playerName, String avatar_name, String avatarClass,
+    public Player(String playerName, String avatar_name, RPGClass avatarClass,
             int money, Inventory inventory) {
 
         PlayerValidator.validate(
@@ -44,12 +45,17 @@ public class Player {
         this.money = money;
         this.inventory = inventory;
         this.abilities = UpdatePlayer.abilitiesPerTypeAndLevel()
-                .get(AvatarClass)
+                .get(getAvatarClass())
                 .get(1);
     }
 
-    /** @return the class of the avatar */
+    /** @return the avatar class name in the legacy uppercase format */
     public String getAvatarClass() {
+        return AvatarClass.getClassName().toUpperCase(Locale.ROOT);
+    }
+
+    /** @return the avatar's RPG class */
+    RPGClass getRPGClass() {
         return AvatarClass;
     }
 

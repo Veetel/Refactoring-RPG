@@ -11,7 +11,7 @@ import java.util.HashMap;
  * We assume that the legacy code was sometimes bugged and had duplicated abilities at different levels with the same stats.
  * The {@link #abilitiesPerTypeAndLevel()} method returns only the abilities that have non-zero values at each level (as the legacy code) , which is a more accurate representation of the character's progression.
  */
-abstract class RPGClass {
+public abstract class RPGClass {
 
     // The level is changed by subclasses through the levelUp() method.
     private int level;

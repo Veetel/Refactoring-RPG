@@ -1,6 +1,5 @@
 package re.forestier.edu.rpg;
 
-import java.util.HashMap;
 import java.util.Random;
 
 /**
@@ -62,7 +61,7 @@ final class PlayerProgression {
         grantRandomItem(player);
 
         // Upgrade abilities
-        updateAbilities(player, newLevel);
+        updateAbilities(player, currentLevel, newLevel);
 
         return true;
     }
@@ -81,16 +80,26 @@ final class PlayerProgression {
     }
 
     /**
-     * Applies the ability updates defined in UpdatePlayer for the reached level.
+     * Advances the player's RPG class and refreshes its current abilities.
      *
      * @param player the player to update
-     * @param level  the reached level
+     * @param currentLevel the player's previous level
+     * @param newLevel the player's reached level
      */
-    private static void updateAbilities(Player player, int level) {
-        HashMap<String, Integer> newAbilities = UpdatePlayer.abilitiesPerTypeAndLevel()
-                .get(player.getAvatarClass())
-                .get(level);
+    private static void updateAbilities(
+            Player player, int currentLevel, int newLevel) {
+        RPGClass avatarClass = player.getRPGClass();
 
-        player.abilities.putAll(newAbilities);
+        for (int level = currentLevel; level < newLevel; level++) {
+            avatarClass.levelUp();
+        }
+
+        avatarClass.getStats().forEach((ability, value) -> {
+            if (value > 0) {
+                player.abilities.put(ability, value);
+            } else {
+                player.abilities.remove(ability);
+            }
+        });
     }
 }
