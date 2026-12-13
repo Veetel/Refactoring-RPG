@@ -18,7 +18,14 @@ public class Attributes {
         }
     }
 
-
+    /**
+     * Resets all attributes to zero. This method is useful for reinitializing the character's stats, for example, when creating a new character or resetting a character's progress.
+     */
+    public void reset() {
+        for (AttributeEnum attribute : AttributeEnum.values()) {
+            attributes.put(attribute, 0);
+        }
+    }
 
     public void  increaseAttribute(AttributeEnum attribute, int amount) {
         if (amount < 0) {
@@ -29,7 +36,7 @@ public class Attributes {
         attributes.put(attribute, newValue);
     }
 
-    public void decrementAttribute(AttributeEnum attribute, int amount) {
+    public void decreaseAttribute(AttributeEnum attribute, int amount) {
         if (amount < 0) {
             throw new IllegalArgumentException("Amount to decrement cannot be negative");
         }

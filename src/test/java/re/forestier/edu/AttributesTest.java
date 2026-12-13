@@ -28,7 +28,7 @@ public class AttributesTest {
         void mustDecreaseCorrectly() {
             var attributes = new Attributes();
             attributes.increaseAttribute(AttributeEnum.DEF, 10);
-            attributes.decrementAttribute(AttributeEnum.DEF, 3);
+            attributes.decreaseAttribute(AttributeEnum.DEF, 3);
             assertEquals(7, attributes.seeAttribute(AttributeEnum.DEF));
         }
 
@@ -45,7 +45,7 @@ public class AttributesTest {
         void cannotDecreaseBelowZero() {
             var attributes = new Attributes();
             
-            assertThrows(IllegalArgumentException.class , ()-> attributes.decrementAttribute(AttributeEnum.ATK, -5)); // This should throw an exception since we cannot decrease below zero
+            assertThrows(IllegalArgumentException.class , ()-> attributes.decreaseAttribute(AttributeEnum.ATK, -5)); // This should throw an exception since we cannot decrease below zero
         }
             
         @Test
@@ -59,7 +59,7 @@ public class AttributesTest {
         void cannotDecreaseByNegativeAmount() {
             var attributes = new Attributes();
             
-            assertThrows(IllegalArgumentException.class , ()-> attributes.decrementAttribute(AttributeEnum.ATK, -5)); // This should throw an exception since we cannot decrease by a negative amount
+            assertThrows(IllegalArgumentException.class , ()-> attributes.decreaseAttribute(AttributeEnum.ATK, -5)); // This should throw an exception since we cannot decrease by a negative amount
         }
 
 

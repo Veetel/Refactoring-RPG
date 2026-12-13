@@ -8,7 +8,9 @@ public final class Archer extends RPGClass {
     
     
 
-    /** Creates an Archer using the base class defaults. */
+    /** Creates an Archer using the base class defaults.
+     * This constructor is private to prevent instantiation without specifying a level.
+     */
     private Archer() {
         super();
         
