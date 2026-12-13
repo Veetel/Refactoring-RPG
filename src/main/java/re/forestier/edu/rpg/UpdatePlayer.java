@@ -1,17 +1,18 @@
 package re.forestier.edu.rpg;
 
-
 import java.util.HashMap;
 
 public class UpdatePlayer {
 
-
-    protected final static String[] objectList = {"Lookout Ring : Prevents surprise attacks","Scroll of Stupidity : INT-2 when applied to an enemy", "Draupnir : Increases XP gained by 100%", "Magic Charm : Magic +10 for 5 rounds", "Rune Staff of Curse : May burn your ennemies... Or yourself. Who knows?", "Combat Edge : Well, that's an edge", "Holy Elixir : Recover your HP"
+    protected final static String[] objectList = { "Lookout Ring : Prevents surprise attacks",
+            "Scroll of Stupidity : INT-2 when applied to an enemy", "Draupnir : Increases XP gained by 100%",
+            "Magic Charm : Magic +10 for 5 rounds",
+            "Rune Staff of Curse : May burn your ennemies... Or yourself. Who knows?",
+            "Combat Edge : Well, that's an edge", "Holy Elixir : Recover your HP"
     };
 
-    // abilitiesPerTypeAndLevel returns a HashMap containing the abilities of each class at each level
-
-
+    // abilitiesPerTypeAndLevel returns a HashMap containing the abilities of each
+    // class at each level
 
     public static HashMap<String, HashMap<Integer, HashMap<String, Integer>>> abilitiesPerTypeAndLevel() {
         HashMap<String, HashMap<Integer, HashMap<String, Integer>>> abilitiesPerTypeAndLevel = new HashMap<>();
@@ -25,8 +26,8 @@ public class UpdatePlayer {
         adventurerMap.put(1, adventurerLevel1);
 
         HashMap<String, Integer> adventurerLevel2 = new HashMap<>();
-        adventurerLevel2.put("INT", 2);//bugged should be in adventurerLevel2
-        adventurerLevel2.put("CHA", 3); //bugged should be in adventurerLevel2
+        adventurerLevel2.put("INT", 2);// bugged should be in adventurerLevel2
+        adventurerLevel2.put("CHA", 3); // bugged should be in adventurerLevel2
         adventurerMap.put(2, adventurerLevel2);
 
         HashMap<String, Integer> adventurerLevel3 = new HashMap<>();
@@ -44,7 +45,6 @@ public class UpdatePlayer {
         adventurerMap.put(5, adventurerLevel5);
 
         abilitiesPerTypeAndLevel.put("ADVENTURER", adventurerMap);
-
 
         HashMap<Integer, HashMap<String, Integer>> archerMap = new HashMap<>();
         HashMap<String, Integer> archerLevel1 = new HashMap<>();
@@ -72,7 +72,6 @@ public class UpdatePlayer {
         archerMap.put(5, archerLevel5);
 
         abilitiesPerTypeAndLevel.put("ARCHER", archerMap);
-
 
         HashMap<Integer, HashMap<String, Integer>> dwarf = new HashMap<>();
         HashMap<String, Integer> dwarfLevel1 = new HashMap<>();
@@ -103,10 +102,6 @@ public class UpdatePlayer {
         return abilitiesPerTypeAndLevel;
     }
 
-
-    
-
-
     // majFinDeTour met à jour les points de vie
     public static void majFinDeTour(Player player) {
         if(player.currenthealthpoints == 0) {
@@ -117,7 +112,7 @@ public class UpdatePlayer {
         if(player.currenthealthpoints < player.healthpoints/2) {
             if(!player.getAvatarClass().equals("ADVENTURER")) {
                 if(player.getAvatarClass().equals("DWARF")) {
-                    if(player.inventory.contains("Holy Elixir")) {
+                    if (player.inventory.getItems().stream().anyMatch(item -> item.getName().equals("Holy Elixir"))) { 
                         player.currenthealthpoints+=1;
                     }
                     player.currenthealthpoints+=1;
@@ -128,7 +123,7 @@ public class UpdatePlayer {
 
                 if(player.getAvatarClass().equals("ARCHER")) {
                     player.currenthealthpoints+=1;
-                    if(player.inventory.contains("Magic Bow")) {
+                    if (player.inventory.getItems().stream().anyMatch(item -> item.getName().equals("Magic Bow"))) {
                         player.currenthealthpoints+=player.currenthealthpoints/8-1;
                     }
                 }

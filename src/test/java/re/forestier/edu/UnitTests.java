@@ -1,7 +1,5 @@
 package re.forestier.edu;
 
-import java.util.ArrayList;
-
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.is;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -10,30 +8,34 @@ import static org.junit.jupiter.api.Assertions.fail;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertFalse;
-import java.util.Map;
 
 import re.forestier.edu.rpg.UpdatePlayer;
 import re.forestier.edu.rpg.Player;
+import re.forestier.edu.rpg.Inventory;
+import re.forestier.edu.rpg.Item;
 
 public class UnitTests {
+
+    // Maximum carrying weight used by these tests, in grams (10 kg).
+    private static final int TEST_MAX_WEIGHT = 10_000;
 
     private static final String[] CLASSES = { "ADVENTURER", "ARCHER", "DWARF" };
 
     private Player newPlayer(String avatarClass, int money) {
-        return new Player("Florian", "Grognak le barbare", avatarClass, money, new ArrayList<>());
+        return new Player("Florian", "Grognak le barbare", avatarClass, money, new Inventory(TEST_MAX_WEIGHT));
     }
 
     @Test
     @DisplayName("Sample test")
     void testPlayerName() {
-        Player player = new Player("Florian", "Grognak le barbare", "ADVENTURER", 100, new ArrayList<>());
+        Player player = new Player("Florian", "Grognak le barbare", "ADVENTURER", 100, new Inventory(TEST_MAX_WEIGHT));
         assertThat(player.playerName, is("Florian"));
     }
 
     @Test
     @DisplayName("Impossible to have negative money")
     void testNegativeMoney() {
-        Player p = new Player("Florian", "Grognak le barbare", "ADVENTURER", 100, new ArrayList<>());
+        Player p = new Player("Florian", "Grognak le barbare", "ADVENTURER", 100, new Inventory(TEST_MAX_WEIGHT));
 
         try {
             p.removeMoney(200);
@@ -46,7 +48,7 @@ public class UnitTests {
     @Test
     @DisplayName("Impossible to have negative health")
     void testNegativeHealth() {
-        Player p = new Player("Florian", "Grognak le barbare", "ADVENTURER", 100, new ArrayList<>());
+        Player p = new Player("Florian", "Grognak le barbare", "ADVENTURER", 100, new Inventory(TEST_MAX_WEIGHT));
         try {
             p.removeHealth(200);
         } catch (IllegalArgumentException e) {
@@ -58,7 +60,7 @@ public class UnitTests {
     @Test
     @DisplayName("Impossible to have negative XP")
     void testNegativeXP() {
-        Player p = new Player("Florian", "Grognak le barbare", "ADVENTURER", 100, new ArrayList<>());
+        Player p = new Player("Florian", "Grognak le barbare", "ADVENTURER", 100, new Inventory(TEST_MAX_WEIGHT));
         try {
             p.addXp(-20);
         } catch (IllegalArgumentException e) {
@@ -70,14 +72,14 @@ public class UnitTests {
     @Test
     @DisplayName("Impossible to have negative level")
     void testNegativeLevel() {
-        Player p = new Player("Florian", "Grognak le barbare", "ADVENTURER", 100, new ArrayList<>());
+        Player p = new Player("Florian", "Grognak le barbare", "ADVENTURER", 100, new Inventory(TEST_MAX_WEIGHT));
 
     }
 
     @Test
     @DisplayName("Impossible to have negative inventory size")
     void testNegativeInventorySize() {
-        Player p = new Player("Florian", "Grognak le barbare", "ADVENTURER", 100, new ArrayList<>());
+        Player p = new Player("Florian", "Grognak le barbare", "ADVENTURER", 100, new Inventory(TEST_MAX_WEIGHT));
 
     }
 
@@ -85,17 +87,17 @@ public class UnitTests {
     @DisplayName("Impossible to have negative stats")
     void testNegativeStats() {
 
-        Player p = new Player("Florian", "Grognak le barbare", "ADVENTURER", 100, new ArrayList<>());
+        Player p = new Player("Florian", "Grognak le barbare", "ADVENTURER", 100, new Inventory(TEST_MAX_WEIGHT));
     }
 
     @Test
     @DisplayName("Impossible to have duplicate items in inventory")
     void testDuplicateItemsInInventory() {
-        ArrayList<String> inventory = new ArrayList<>();
-        inventory.add("Item 1");
-        inventory.add("Item 1");
+        Inventory inventory = new Inventory(TEST_MAX_WEIGHT);
+        inventory.addItem(new Item("Item 1", "", 100, 10));
+        inventory.addItem(new Item("Item 1", "", 100, 10));
         try {
-            Player p = new Player("Florian", "Grognak le barbare", "ADVENTURER", 100, inventory);
+            new Player("Florian", "Grognak le barbare", "ADVENTURER", 100, inventory);
         } catch (IllegalArgumentException e) {
             return;
         }
@@ -106,21 +108,21 @@ public class UnitTests {
     @DisplayName("Impossible to have invalid player class")
     void testInvalidPlayerClass() {
         assertThrows(IllegalArgumentException.class,
-                () -> new Player("Florian", "Grognak le barbare", null, 100, new ArrayList<>()));
+                () -> new Player("Florian", "Grognak le barbare", null, 100, new Inventory(TEST_MAX_WEIGHT)));
     }
 
     @Test
     @DisplayName("Unsupported player class is rejected")
     void testUnsupportedPlayerClass() {
         assertThrows(IllegalArgumentException.class,
-                () -> new Player("Florian", "Grognak le barbare", "INCONNUE", 100, new ArrayList<>()));
+                () -> new Player("Florian", "Grognak le barbare", "INCONNUE", 100, new Inventory(TEST_MAX_WEIGHT)));
     }
 
     @Test
     @DisplayName("Impossible to have invalid player name")
     void testInvalidPlayerName() {
         try {
-            Player p = new Player("", "Grognak le barbare", "ADVENTURER", 100, new ArrayList<>());
+            new Player("", "Grognak le barbare", "ADVENTURER", 100, new Inventory(TEST_MAX_WEIGHT));
         } catch (IllegalArgumentException e) {
             return;
         }
@@ -130,7 +132,7 @@ public class UnitTests {
     @Test
     @DisplayName("Addxp problem")
     void testAddXp() {
-        Player p = new Player("Florian", "Grognak le barbare", "ADVENTURER", 100, new ArrayList<>());
+        Player p = new Player("Florian", "Grognak le barbare", "ADVENTURER", 100, new Inventory(TEST_MAX_WEIGHT));
         p.addXp(20);
         assertEquals(20, p.getXp());
     }
@@ -138,7 +140,7 @@ public class UnitTests {
     @Test
     @DisplayName("Addxp negative problem")
     void testAddXpNegative() {
-        Player p = new Player("Florian", "Grognak le barbare", "ADVENTURER", 100, new ArrayList<>());
+        Player p = new Player("Florian", "Grognak le barbare", "ADVENTURER", 100, new Inventory(TEST_MAX_WEIGHT));
         try {
             p.addXp(-20);
 
@@ -154,7 +156,7 @@ public class UnitTests {
     @Test
     @DisplayName("UpdatePlayer ArcherLevel")
     void testUpdatePlayerArcherLevel() {
-        Player p = new Player("Florian", "Grognak le barbare", "ARCHER", 100, new ArrayList<>());
+        Player p = new Player("Florian", "Grognak le barbare", "ARCHER", 100, new Inventory(TEST_MAX_WEIGHT));
         p.healthpoints = 100;
         p.currenthealthpoints = 5;
         p.addXp(20);
@@ -230,7 +232,7 @@ public class UnitTests {
         assertFalse(p.addXp(9));
         assertEquals(9, p.getXp());
         assertEquals(1, p.retrieveLevel());
-        assertEquals(0, p.inventory.size());
+        assertEquals(0, p.inventory.getItems().size());
     }
 
     @Test
@@ -239,7 +241,7 @@ public class UnitTests {
         Player p = newPlayer("ARCHER", 100);
         assertFalse(p.addXp(0));
         assertEquals(0, p.getXp());
-        assertEquals(0, p.inventory.size());
+        assertEquals(0, p.inventory.getItems().size());
     }
 
     @Test
@@ -248,7 +250,7 @@ public class UnitTests {
         Player p = newPlayer("ARCHER", 100);
         assertEquals(true, p.addXp(10));
         assertEquals(2, p.retrieveLevel());
-        assertEquals(1, p.inventory.size());
+        assertEquals(1, p.inventory.getItems().size());
         assertEquals(1, p.abilities.get("DEF").intValue());
         assertEquals(2, p.abilities.get("CHA").intValue());
     }
@@ -296,7 +298,7 @@ public class UnitTests {
         assertFalse(p.addXp(20));
         assertEquals(131, p.getXp());
         assertEquals(5, p.retrieveLevel());
-        assertEquals(1, p.inventory.size());
+        assertEquals(1, p.inventory.getItems().size());
     }
 
     @Test
@@ -323,27 +325,28 @@ public class UnitTests {
     @DisplayName("Impossible to have a null player name")
     void testNullPlayerName() {
         assertThrows(IllegalArgumentException.class,
-                () -> new Player(null, "Grognak", "ARCHER", 100, new ArrayList<>()));
+                () -> new Player(null, "Grognak", "ARCHER", 100, new Inventory(TEST_MAX_WEIGHT)));
     }
 
     @Test
     @DisplayName("Impossible to have a null avatar name")
     void testNullAvatarName() {
         assertThrows(IllegalArgumentException.class,
-                () -> new Player("Florian", null, "ARCHER", 100, new ArrayList<>()));
+                () -> new Player("Florian", null, "ARCHER", 100, new Inventory(TEST_MAX_WEIGHT)));
     }
 
     @Test
     @DisplayName("Impossible to have an empty avatar name")
     void testEmptyAvatarName() {
-        assertThrows(IllegalArgumentException.class, () -> new Player("Florian", "", "ARCHER", 100, new ArrayList<>()));
+        assertThrows(IllegalArgumentException.class,
+                () -> new Player("Florian", "", "ARCHER", 100, new Inventory(TEST_MAX_WEIGHT)));
     }
 
     @Test
     @DisplayName("Impossible to have an empty avatar class")
     void testEmptyAvatarClass() {
         assertThrows(IllegalArgumentException.class,
-                () -> new Player("Florian", "Grognak", "", 100, new ArrayList<>()));
+                () -> new Player("Florian", "Grognak", "", 100, new Inventory(TEST_MAX_WEIGHT)));
     }
 
     @Test
@@ -352,6 +355,29 @@ public class UnitTests {
         Player p = newPlayer("DWARF", 100);
         assertEquals("DWARF", p.getAvatarClass());
         assertEquals(4, p.abilities.get("ALC").intValue());
+    }
+
+    @Test
+    @DisplayName("Player rejects an item exceeding inventory capacity")
+    void testPlayerInventoryCapacity() {
+        Player p = new Player("Florian", "Grognak le barbare", "ARCHER", 100, new Inventory(100));
+        Item item = new Item("Sword", "", 101, 20);
+
+        assertFalse(p.addItem(item));
+        assertEquals(0, p.inventory.getItems().size());
+    }
+
+    @Test
+    @DisplayName("Leveling up with a full inventory preserves progression")
+    void testLevelUpWithFullInventory() {
+        Player p = new Player("Florian", "Grognak le barbare", "ARCHER", 100, new Inventory(0));
+
+        assertEquals(true, p.addXp(10));
+        assertEquals(10, p.getXp());
+        assertEquals(2, p.retrieveLevel());
+        assertEquals(1, p.abilities.get("DEF").intValue());
+        assertEquals(2, p.abilities.get("CHA").intValue());
+        assertEquals(0, p.inventory.getItems().size());
     }
 
 }

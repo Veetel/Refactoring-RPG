@@ -1,8 +1,5 @@
 package re.forestier.edu.rpg;
 
-import java.util.ArrayList;
-import java.util.HashSet;
-
 /**
  * Checks the arguments used to create a player.
  */
@@ -17,7 +14,7 @@ final class PlayerValidator {
      * @throws IllegalArgumentException if an argument is invalid
      */
     static void validate(
-            int money, ArrayList<String> inventory, String playerName,
+            int money, Inventory inventory, String playerName,
             String avatar_name, String avatarClass) {
 
         if (money < 0) {
@@ -32,20 +29,17 @@ final class PlayerValidator {
 
         if (playerName == null || playerName.isEmpty()) {
             throw new IllegalArgumentException(
-                    "Player name can't be null or empty!"
-            );
+                    "Player name can't be null or empty!");
         }
 
         if (avatar_name == null || avatar_name.isEmpty()) {
             throw new IllegalArgumentException(
-                    "Avatar name can't be null or empty!"
-            );
+                    "Avatar name can't be null or empty!");
         }
 
         if (avatarClass == null || avatarClass.isEmpty()) {
             throw new IllegalArgumentException(
-                    "Avatar class can't be null or empty!"
-            );
+                    "Avatar class can't be null or empty!");
         }
 
         if (!avatarClass.equals("ARCHER")
@@ -53,24 +47,32 @@ final class PlayerValidator {
                 && !avatarClass.equals("DWARF")) {
             throw new IllegalArgumentException(
                     "Avatar class must be one of the following: "
-                            + "ARCHER, ADVENTURER, DWARF"
-            );
+                            + "ARCHER, ADVENTURER, DWARF");
         }
     }
 
     /**
-     * Checks that the inventory contains no duplicate items.
+     * Checks that the initial inventory contains no duplicate items.
      *
      * @param inventory the inventory to check; must not be null
-     * @throws IllegalArgumentException if duplicate items are found
+     * @throws IllegalArgumentException if two items have identical properties
      */
-    private static void noDuplicateItemsInInventory(
-            ArrayList<String> inventory) {
+    private static void noDuplicateItemsInInventory(Inventory inventory) {
+        var items = inventory.getItems();
 
-        if (inventory.size() != new HashSet<>(inventory).size()) {
-            throw new IllegalArgumentException(
-                    "Inventory can't have duplicate items!"
-            );
+        for (int i = 0; i < items.size(); i++) {
+            for (int j = i + 1; j < items.size(); j++) {
+                Item first = items.get(i);
+                Item second = items.get(j);
+
+                if (first.getName().equals(second.getName())
+                        && first.getDescription().equals(second.getDescription())
+                        && first.getWeight() == second.getWeight()
+                        && first.getValue() == second.getValue()) {
+                    throw new IllegalArgumentException(
+                            "Inventory can't have duplicate items!");
+                }
+            }
         }
     }
 }

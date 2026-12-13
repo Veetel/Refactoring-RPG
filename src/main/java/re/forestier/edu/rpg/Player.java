@@ -1,6 +1,5 @@
 package re.forestier.edu.rpg;
 
-import java.util.ArrayList;
 import java.util.HashMap;
 
 /**
@@ -20,24 +19,24 @@ public class Player {
     protected int xp;
 
     public HashMap<String, Integer> abilities;
-    public ArrayList<String> inventory;
+    public final Inventory inventory;
 
     /**
      * Creates a player at level 1 with no xp.
      *
-     * @param playerName the name of the player; can't be null or empty
+     * @param playerName  the name of the player; can't be null or empty
      * @param avatar_name the name of the avatar; can't be null or empty
      * @param avatarClass the class of the avatar (ADVENTURER, ARCHER, DWARF)
-     * @param money the amount of money the player has; must be non-negative
-     * @param inventory the player's inventory; can't be null or contain duplicates
+     * @param money       the amount of money the player has; must be non-negative
+     * @param inventory   the player's inventory; can't be null or contain
+     *                    duplicates
      * @throws IllegalArgumentException if a constructor argument is invalid
      */
     public Player(String playerName, String avatar_name, String avatarClass,
-                  int money, ArrayList<String> inventory) {
+            int money, Inventory inventory) {
 
         PlayerValidator.validate(
-                money, inventory, playerName, avatar_name, avatarClass
-        );
+                money, inventory, playerName, avatar_name, avatarClass);
 
         this.playerName = playerName;
         this.Avatar_name = avatar_name;
@@ -91,10 +90,10 @@ public class Player {
     }
 
     /**
-     * Adds xp to the player. On a level-up, a random item is added
-     * to the player's inventory and the abilities of the new level are applied.
-     * If several levels are crossed, only the reached level's updates
-     * are applied and one item is awarded.
+     * Adds xp to the player. On a level-up, a random reward is added
+     * if the inventory has enough remaining capacity.
+     * If several levels are crossed, only the reached level's ability
+     * updates are applied and one reward is attempted.
      *
      * @param xp the gained xp to add; must be non-negative
      * @return true if the player leveled-up, false otherwise
@@ -112,5 +111,16 @@ public class Player {
      */
     public void removeHealth(int amount) {
         PlayerHealth.removeHealth(this, amount);
+    }
+
+    /**
+     * Adds an item if the inventory's maximum weight is not exceeded.
+     *
+     * @param item the item to add; must not be null
+     * @return true if added, false if the item is too heavy
+     * @throws IllegalArgumentException if item is null
+     */
+    public boolean addItem(Item item) {
+        return inventory.addItem(item);
     }
 }

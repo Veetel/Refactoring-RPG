@@ -29,7 +29,7 @@ public class Affichage {
                 .append(level));
 
         result.append("\n\nInventaire :");
-        player.inventory.forEach(item -> result.append("\n   ").append(item));
+        player.inventory.getItems().forEach(item -> result.append("\n   ").append(item.getName()));
 
         return result.toString();
     }
@@ -57,7 +57,7 @@ public class Affichage {
                 .append(level));
 
         result.append("\n\n## Inventaire\n");
-        player.inventory.forEach(item -> result.append("\n* ").append(item));
+        player.inventory.getItems().forEach(item -> result.append("\n* ").append(item.getName()));
 
         return result.toString();
     }

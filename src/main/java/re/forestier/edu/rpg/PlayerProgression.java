@@ -9,7 +9,7 @@ import java.util.Random;
 final class PlayerProgression {
 
     // xp needed to reach levels 2, 3, 4 and 5
-    private static final int[] LEVEL_THRESHOLDS = {10, 27, 57, 111};
+    private static final int[] LEVEL_THRESHOLDS = { 10, 27, 57, 111 };
 
     private PlayerProgression() {
     }
@@ -35,13 +35,13 @@ final class PlayerProgression {
     }
 
     /**
-     * Adds xp to the player. On a level-up, a random item is added
-     * to the player's inventory and the abilities of the new level are applied.
-     * If several levels are crossed, only the reached level's updates
-     * are applied and one item is awarded.
+     * Adds xp to the player. On a level-up, a random reward is added
+     * if the inventory has enough remaining capacity.
+     * If several levels are crossed, only the reached level's ability
+     * updates are applied and one reward is attempted.
      *
      * @param player the player to update
-     * @param xp the gained xp to add; must be non-negative
+     * @param xp     the gained xp to add; must be non-negative
      * @return true if the player leveled-up, false otherwise
      * @throws IllegalArgumentException if the xp is negative
      */
@@ -67,24 +67,29 @@ final class PlayerProgression {
         return true;
     }
 
-    /** Adds a random object from UpdatePlayer's object list to the inventory. */
+    /**
+     * Attempts to add a random reward from the item catalog.
+     * If the inventory is full, the reward is not added.
+     * Experience and ability progression are preserved.
+     */
     private static void grantRandomItem(Player player) {
         Random random = new Random();
-        int index = random.nextInt(UpdatePlayer.objectList.length);
-        player.inventory.add(UpdatePlayer.objectList[index]);
+        var rewards = ItemCatalog.getRewards();
+        int index = random.nextInt(rewards.size());
+
+        player.addItem(rewards.get(index));
     }
 
     /**
      * Applies the ability updates defined in UpdatePlayer for the reached level.
      *
      * @param player the player to update
-     * @param level the reached level
+     * @param level  the reached level
      */
     private static void updateAbilities(Player player, int level) {
-        HashMap<String, Integer> newAbilities =
-                UpdatePlayer.abilitiesPerTypeAndLevel()
-                        .get(player.getAvatarClass())
-                        .get(level);
+        HashMap<String, Integer> newAbilities = UpdatePlayer.abilitiesPerTypeAndLevel()
+                .get(player.getAvatarClass())
+                .get(level);
 
         player.abilities.putAll(newAbilities);
     }
