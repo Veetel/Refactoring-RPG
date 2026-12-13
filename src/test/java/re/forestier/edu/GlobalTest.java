@@ -7,6 +7,8 @@ import re.forestier.edu.rpg.Affichage;
 import re.forestier.edu.rpg.Player;
 import re.forestier.edu.rpg.Inventory;
 import re.forestier.edu.rpg.Item;
+import re.forestier.edu.rpg.Adventurer;
+import re.forestier.edu.rpg.Archer;
 
 public class GlobalTest {
 
@@ -14,7 +16,7 @@ public class GlobalTest {
 
     @Test
     void testAffichageBase() {
-        Player player = new Player("Florian", "Gnognak le Barbare", "ADVENTURER", 200, new Inventory(TEST_MAX_WEIGHT));
+        Player player = new Player("Florian", "Gnognak le Barbare", new Adventurer(1), 200, new Inventory(TEST_MAX_WEIGHT));
         player.addXp(20);
         for (Item item : player.inventory.getItems()) {
             player.inventory.removeItem(item);
@@ -25,7 +27,7 @@ public class GlobalTest {
 
     @Test
     void testAffichageWithInventory() {
-        Player player = new Player("Florian", "Gnognak le Barbare", "ADVENTURER", 200, new Inventory(TEST_MAX_WEIGHT));
+        Player player = new Player("Florian", "Gnognak le Barbare", new Adventurer(1), 200, new Inventory(TEST_MAX_WEIGHT));
         player.addXp(20);
         for (Item item : player.inventory.getItems()) {
             player.inventory.removeItem(item);
@@ -40,7 +42,7 @@ public class GlobalTest {
     void testAffichageMarkdownBase() {
         Player player = new Player(
                 "Florian", "Gnognak le Barbare",
-                "ARCHER", 200, new Inventory(TEST_MAX_WEIGHT));
+                new Archer(1), 200, new Inventory(TEST_MAX_WEIGHT));
 
         verify(Affichage.afficherJoueurMarkdown(player));
     }
@@ -49,7 +51,7 @@ public class GlobalTest {
     void testAffichageMarkdownWithInventory() {
         Player player = new Player(
                 "Florian", "Gnognak le Barbare",
-                "ARCHER", 200, new Inventory(TEST_MAX_WEIGHT));
+                new Archer(1), 200, new Inventory(TEST_MAX_WEIGHT));
         player.addItem(new Item("Potion de soin", "", 250, 20));
         player.addItem(new Item("Epée en bois", "", 750, 30));
 
