@@ -49,6 +49,16 @@ public class Attributes {
     }
 
     /**
+     * Adds a new attribute to the character's attributes. The new attribute is initialized to zero. This method is useful for adding new abilities or stats to a character as they progress in the game.
+     * This method is protected by package-private access, meaning it can only be called from within the same package. This is to ensure that attributes are managed in a controlled manner and not modified arbitrarily from outside the package.
+     * @param attributeName the name of the new attribute to add.
+     */
+    void addNewAttribute(String attributeName) {
+        AttributeEnum newAttribute = AttributeEnum.valueOf(attributeName);
+        attributes.put(newAttribute, 0);
+    }
+
+    /**
      * Returns the current value of the specified attribute but does not modify it.
      * 
      * @see {@link #increaseAttribute(AttributeEnum, int)} and {@link #decrementAttribute(AttributeEnum, int)}.    
