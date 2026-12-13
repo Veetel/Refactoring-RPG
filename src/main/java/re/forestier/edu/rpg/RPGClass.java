@@ -15,12 +15,7 @@ abstract class RPGClass {
 
     // The level is changed by subclasses through the levelUp() method.
     private int level;
-    private int INT;
-    private int ATK;
-    private int DEF;
-    private int CHA;
-    private int ALC;
-    private int VIS;
+    private final Attributes attributes;
 
     //----------------- Constructors -------------------
 
@@ -30,13 +25,8 @@ abstract class RPGClass {
      */
     protected RPGClass() {
         
+        this.attributes = new Attributes();
         this.level = 1;
-        this.INT = 0;
-        this.ATK = 0;
-        this.DEF = 0;
-        this.CHA = 0;
-        this.ALC = 0;
-        this.VIS = 0;
     }
 
 
@@ -60,12 +50,12 @@ abstract class RPGClass {
      * @return the attributes separated by line breaks
      */
     public String getStatsToString(){
-        return "INT : " + this.INT + "\n" +
-                "ATK : " + this.ATK + "\n" +
-                "DEF : " + this.DEF + "\n" +
-                "CHA : " + this.CHA + "\n" +
-                "ALC : " + this.ALC + "\n" +
-                "VIS : " + this.VIS;
+        return "INT : " + this.attributes.seeAttribute(AttributeEnum.INT) + "\n" +
+                "ATK : " + this.attributes.seeAttribute(AttributeEnum.ATK) + "\n" +
+                "DEF : " + this.attributes.seeAttribute(AttributeEnum.DEF )+ "\n" +
+                "CHA : " + this.attributes.seeAttribute(AttributeEnum.CHA) + "\n" +
+                "ALC : " + this.attributes.seeAttribute(AttributeEnum.ALC) + "\n" +
+                "VIS : " + this.attributes.seeAttribute(AttributeEnum.VIS);
     };
 
     /**
@@ -76,12 +66,12 @@ abstract class RPGClass {
      */
     private HashMap<String, Integer> getLegacyStats() {
         HashMap<String, Integer> stats = new HashMap<>();
-        if(this.getINT() > 0 ) stats.put("INT", this.INT);
-        if(this.getATK() > 0 ) stats.put("ATK", this.ATK);
-        if(this.getDEF() > 0 ) stats.put("DEF", this.DEF);
-        if(this.getCHA() > 0 ) stats.put("CHA", this.CHA);
-        if(this.getALC() > 0 ) stats.put("ALC", this.ALC);
-        if(this.getVIS() > 0 ) stats.put("VIS", this.VIS);
+        if(this.getINT() > 0 ) stats.put("INT", this.attributes.seeAttribute(AttributeEnum.INT));
+        if(this.getATK() > 0 ) stats.put("ATK", this.attributes.seeAttribute(AttributeEnum.ATK));
+        if(this.getDEF() > 0 ) stats.put("DEF", this.attributes.seeAttribute(AttributeEnum.DEF));
+        if(this.getCHA() > 0 ) stats.put("CHA", this.attributes.seeAttribute(AttributeEnum.CHA));
+        if(this.getALC() > 0 ) stats.put("ALC", this.attributes.seeAttribute(AttributeEnum.ALC));
+        if(this.getVIS() > 0 ) stats.put("VIS", this.attributes.seeAttribute(AttributeEnum.VIS));
         return stats;
     }
 
@@ -93,12 +83,12 @@ abstract class RPGClass {
      */
     public HashMap<String, Integer> getStats() {
         HashMap<String, Integer> stats = new HashMap<>();
-        stats.put("INT", this.INT);
-        stats.put("ATK", this.ATK);
-        stats.put("DEF", this.DEF);
-        stats.put("CHA", this.CHA);
-        stats.put("ALC", this.ALC);
-        stats.put("VIS", this.VIS);
+        stats.put("INT", this.attributes.seeAttribute(AttributeEnum.INT));
+        stats.put("ATK", this.attributes.seeAttribute(AttributeEnum.ATK));
+        stats.put("DEF", this.attributes.seeAttribute(AttributeEnum.DEF));
+        stats.put("CHA", this.attributes.seeAttribute(AttributeEnum.CHA));
+        stats.put("ALC", this.attributes.seeAttribute(AttributeEnum.ALC));
+        stats.put("VIS", this.attributes.seeAttribute(AttributeEnum.VIS));
         return stats;
     }
 
@@ -182,12 +172,7 @@ abstract class RPGClass {
      */
     public final void reset() {
         this.level = 1;
-        this.INT = 0;
-        this.ATK = 0;
-        this.DEF = 0;
-        this.CHA = 0;
-        this.ALC = 0;
-        this.VIS = 0;
+        this.attributes.reset();
         initializeBaseStats();
     }
 
@@ -206,66 +191,97 @@ abstract class RPGClass {
 
     /** @return the current INT attribute value */
     protected int getINT(){
-        return this.INT;
+        return this.attributes.seeAttribute(AttributeEnum.INT);
     }
 
     /** @return the current ATK attribute value */
     protected  int getATK(){
-        return this.ATK;
+        return this.attributes.seeAttribute(AttributeEnum.ATK);
     }
 
     /** @return the current DEF attribute value */
     protected  int getDEF(){
-        return this.DEF;
+        return this.attributes.seeAttribute(AttributeEnum.DEF);
     }
 
     /** @return the current CHA attribute value */
     protected  int getCHA(){
-        return this.CHA;
+        return this.attributes.seeAttribute(AttributeEnum.CHA);
     }
 
     /** @return the current ALC attribute value */
     protected  int getALC(){
-        return this.ALC;
+        return this.attributes.seeAttribute(AttributeEnum.ALC);
     }
 
     /** @return the current VIS attribute value */
     protected  int getVIS(){
-        return this.VIS;
+        return this.attributes.seeAttribute(AttributeEnum.VIS);
     }
 
     /** Sets the INT attribute value. */
     protected void setINT(int INT){
-        this.INT = INT;
+        int currentINT = this.getINT();
+        if(INT > currentINT){
+            this.attributes.increaseAttribute(AttributeEnum.INT, INT - currentINT  );
+        } else if(INT < currentINT){
+            this.attributes.decreaseAttribute(AttributeEnum.INT, currentINT - INT);   
+        }
     }
 
     /** Sets the ATK attribute value. */
     protected void setATK(int ATK){
-        this.ATK = ATK;
+        int currentATK = this.getATK();
+        if(ATK > currentATK){
+            this.attributes.increaseAttribute(AttributeEnum.ATK, ATK - currentATK  );
+        } else if(ATK < currentATK){
+            this.attributes.decreaseAttribute(AttributeEnum.ATK, currentATK - ATK);   
+        }
     }
 
     /** Sets the DEF attribute value. */
     protected void setDEF(int DEF){
-        this.DEF = DEF;
+        int currentDEF = this.getDEF();
+        if(DEF > currentDEF){
+            this.attributes.increaseAttribute(AttributeEnum.DEF, DEF - currentDEF  );
+        } else if(DEF < currentDEF){
+            this.attributes.decreaseAttribute(AttributeEnum.DEF, currentDEF - DEF);   
+        }
     }
 
     /** Sets the CHA attribute value. */
     protected void setCHA(int CHA){
-        this.CHA = CHA;
+        int currentCHA = this.getCHA();
+        if(CHA > currentCHA){
+            this.attributes.increaseAttribute(AttributeEnum.CHA, CHA - currentCHA  );
+        } else if(CHA < currentCHA){
+            this.attributes.decreaseAttribute(AttributeEnum.CHA, currentCHA - CHA);   
+        }
     }
 
     /** Sets the ALC attribute value. */
     protected void setALC(int ALC){
-        this.ALC = ALC;
+        int currentALC = this.getALC();
+        if(ALC > currentALC){
+            this.attributes.increaseAttribute(AttributeEnum.ALC, ALC - currentALC  );
+        } else if(ALC < currentALC){
+            this.attributes.decreaseAttribute(AttributeEnum.ALC, currentALC - ALC);   
+        }
     }
 
     /** Sets the VIS attribute value. */
     protected void setVIS(int VIS){
-        this.VIS = VIS;
+        int currentVIS = this.getVIS();
+        if(VIS > currentVIS){
+            this.attributes.increaseAttribute(AttributeEnum.VIS, VIS - currentVIS  );
+        } else if(VIS < currentVIS){
+            this.attributes.decreaseAttribute(AttributeEnum.VIS, currentVIS - VIS);   
+        }
     }
 
     /** @return the character's current level */
     protected int getLevel(){
+        
         return this.level;
     }
 }

@@ -5,17 +5,18 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
-import re.forestier.edu.rpg.Adventurer;
-import re.forestier.edu.rpg.Archer;
-import re.forestier.edu.rpg.Dwarf;
 import re.forestier.edu.rpg.UpdatePlayer;
+import re.forestier.edu.rpg.Archer;
+import re.forestier.edu.rpg.Adventurer;
+import re.forestier.edu.rpg.Dwarf;
+
 
 
 
 public class RPGClassTest {
     
     @Test
-    void testArcherClass() {
+    void testArcherClass() throws IllegalArgumentException {
         Archer archer = new Archer(1);
         assertEquals("Archer",archer.getClassName());
         assertEquals("The Archer is a class that uses bow and arrows",archer.getClassDescription());
@@ -85,13 +86,13 @@ public class RPGClassTest {
     @Test 
     @DisplayName("Test the Adventurer class")
     void testAdventurerClass() {
-        Adventurer adventurer = new re.forestier.edu.rpg.Adventurer(1);
+        Adventurer adventurer = new Adventurer(1);
         assertEquals("Adventurer",adventurer.getClassName());
         assertEquals("The default class for new player",adventurer.getClassDescription());
         assertEquals("INT : 1\nATK : 3\nDEF : 1\nCHA : 2\nALC : 0\nVIS : 0",adventurer.getStatsToString());
 
         try{
-            new re.forestier.edu.rpg.Adventurer(0);
+            new Adventurer(0);
         } catch (IllegalArgumentException e) {
             return;
         }
@@ -100,7 +101,7 @@ public class RPGClassTest {
     @Test 
     @DisplayName("Test the Adventurer level up")
     void testAdventurerLevelUp(){
-        var adventurer = new re.forestier.edu.rpg.Adventurer(1);
+        var adventurer = new Adventurer(1);
         assertEquals("INT : 1\nATK : 3\nDEF : 1\nCHA : 2\nALC : 0\nVIS : 0",adventurer.getStatsToString());
 
         adventurer.levelUp(); // level 2
@@ -160,7 +161,7 @@ public class RPGClassTest {
         @Test
         @DisplayName("Test Dwarf level up")
         void testDwarfLevelUp() {
-            Dwarf dwarf = new re.forestier.edu.rpg.Dwarf(1);
+            Dwarf dwarf = new Dwarf(1);
             assertEquals("INT : 1\nATK : 3\nDEF : 0\nCHA : 0\nALC : 4\nVIS : 0", dwarf.getStatsToString());    
 
             dwarf.levelUp(); // level 2
