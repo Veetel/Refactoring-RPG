@@ -11,10 +11,10 @@ import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 
+import re.forestier.edu.controller.Controller;
 import re.forestier.edu.inventory.Inventory;
 import re.forestier.edu.inventory.Item;
 import re.forestier.edu.player.Player;
-import re.forestier.edu.player.UpdatePlayer;
 import re.forestier.edu.rpgclasses.Adventurer;
 import re.forestier.edu.rpgclasses.Archer;
 import re.forestier.edu.rpgclasses.AttributeEnum;
@@ -499,7 +499,7 @@ public class UnitTests {
             assertEquals(20, p.getXp());
             assertEquals("ARCHER", p.getAvatarClass());
             assertEquals(2, p.retrieveLevel());
-            UpdatePlayer.majFinDeTour(p);
+            new Controller().updateAtEndOfTurn(p);
             assertEquals(6, p.getHealthPoints());
         }
 
