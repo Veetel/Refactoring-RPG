@@ -49,9 +49,7 @@ public class Player {
         this.AvatarClass = avatarClass;
         this.wallet = new Wallet(money);
         this.inventory = inventory;
-        if(!this.validate()){
-            throw new IllegalArgumentException("Player validation failed!");
-        }
+        validate();
         this.abilities = this.AvatarClass.abilitiesPerTypeAndLevel().get(this.AvatarClass.getLevel());
     }
 
@@ -208,7 +206,7 @@ public class Player {
 
     
 
-    private boolean validate() {
+    private void validate() {
 
         if (this.getAmount() < 0) {
             throw new IllegalArgumentException("Money can't be negative!");
@@ -235,9 +233,7 @@ public class Player {
                     "Avatar class can't be null or empty!");
         }
 
-        if (!(this.AvatarClass instanceof Archer)
-                && !(this.AvatarClass instanceof Adventurer)
-                && !(this.AvatarClass instanceof Dwarf)) {
+        if (!(this.AvatarClass instanceof RPGClass)) {
             throw new IllegalArgumentException(
                     "Avatar class must be one of the following: "
                             + "ARCHER, ADVENTURER, DWARF");
@@ -248,7 +244,6 @@ public class Player {
                     "Avatar class must be at level 1 when creating a player!");
         }
 
-        return true;
     }
 
     /**
