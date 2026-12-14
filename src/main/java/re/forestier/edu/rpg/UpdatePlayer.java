@@ -98,45 +98,45 @@ public class UpdatePlayer {
 
     // majFinDeTour met à jour les points de vie
     public static void majFinDeTour(Player player) {
-        if(player.currenthealthpoints == 0) {
+        if(player.isKO()) {
             System.out.println("Le joueur est KO !");
             return;
         }
 
-        if(player.currenthealthpoints < player.healthpoints/2) {
+        if(player.getHealthPoints() < player.getHealthPoints()/2) {
             if(!player.getAvatarClass().equals("ADVENTURER")) {
                 if(player.getAvatarClass().equals("DWARF")) {
                     if (player.inventory.getItems().stream().anyMatch(item -> item.getName().equals("Holy Elixir"))) { 
-                        player.currenthealthpoints+=1;
+                        player.heal(1);
                     }
-                    player.currenthealthpoints+=1;
+                    player.heal(1);
                 } else if(player.getAvatarClass().equals("ADVENTURER")) {
-                    player.currenthealthpoints+=2;
+                    player.heal(2);
                 }
 
 
                 if(player.getAvatarClass().equals("ARCHER")) {
-                    player.currenthealthpoints+=1;
+                    player.heal(1);
                     if (player.inventory.getItems().stream().anyMatch(item -> item.getName().equals("Magic Bow"))) {
-                        player.currenthealthpoints+=player.currenthealthpoints/8-1;
+                        player.heal(player.getHealthPoints()/8-1);
                     }
                 }
             } else {
-                player.currenthealthpoints+=2;
+                player.heal(2);
                 if(player.retrieveLevel() < 3) {
-                    player.currenthealthpoints-=1;
+                    player.removeHealth(1);
                 }
             }
-        } else if(player.currenthealthpoints >= player.healthpoints/2){
-            if(player.currenthealthpoints >= player.healthpoints) {
-                player.currenthealthpoints = player.healthpoints;
+        } else if(player.getHealthPoints() >= player.getMaxHealthPoints()/2){
+            if(player.getHealthPoints() >= player.getMaxHealthPoints()) {
+                player.heal();
                 return;
             }
         }
 
 
-        if(player.currenthealthpoints >= player.healthpoints) {
-            player.currenthealthpoints = player.healthpoints;
+        if(player.getHealthPoints() >= player.getMaxHealthPoints()) {
+            player.heal();
         }
     }
 }
