@@ -57,8 +57,7 @@ public class Adventurer extends RPGClass {
     @Override
     protected void updateStatsAfterLevelUp(){
         switch(this.getLevel()){
-            default: 
-                initializeBaseStats();
+    
             case 2:
                 setINT(2);
                 setCHA(3);

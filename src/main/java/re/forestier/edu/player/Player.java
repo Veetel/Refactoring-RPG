@@ -205,9 +205,6 @@ public class Player {
 
     private void validate() {
 
-        if (this.getAmount() < 0) {
-            throw new IllegalArgumentException("Money can't be negative!");
-        }
 
         if (this.inventory == null) {
             throw new IllegalArgumentException("Inventory can't be null!");
@@ -230,16 +227,6 @@ public class Player {
                     "Avatar class can't be null or empty!");
         }
 
-        if (!(this.AvatarClass instanceof RPGClass)) {
-            throw new IllegalArgumentException(
-                    "Avatar class must be one of the following: "
-                            + "ARCHER, ADVENTURER, DWARF");
-        }
-
-        if (this.AvatarClass.getLevel() != 1) {
-            throw new IllegalArgumentException(
-                    "Avatar class must be at level 1 when creating a player!");
-        }
 
     }
 

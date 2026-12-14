@@ -51,8 +51,7 @@ public class Goblin extends RPGClass {
                 setDEF(2);
                 setATK(3);
                 break;
-            default:
-                break;
+
         }
     }
 

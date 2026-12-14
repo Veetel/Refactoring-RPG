@@ -153,7 +153,7 @@ public abstract class RPGClass {
                 for(String ability :currentStats.keySet()){
                     int currentValue = currentStats.get(ability);
                     int previousValue = previousStats.getOrDefault(ability, 0);
-                    if(currentValue != previousValue && currentValue > 0){
+                    if(currentValue != previousValue ){
                         levelChanges.put(ability,currentValue);
                     }
                 }
@@ -223,6 +223,9 @@ public abstract class RPGClass {
 
     /** Sets the INT attribute value. */
     protected void setINT(int INT){
+        if(INT < 0){
+            throw new IllegalArgumentException("INT cannot be negative");
+        }
         int currentINT = this.getINT();
         if(INT > currentINT){
             this.attributes.increaseAttribute(AttributeEnum.INT, INT - currentINT  );
@@ -234,15 +237,22 @@ public abstract class RPGClass {
     /** Sets the ATK attribute value. */
     protected void setATK(int ATK){
         int currentATK = this.getATK();
+        if(ATK < 0){
+            throw new IllegalArgumentException("ATK cannot be negative");
+        }
         if(ATK > currentATK){
             this.attributes.increaseAttribute(AttributeEnum.ATK, ATK - currentATK  );
         } else if(ATK < currentATK){
             this.attributes.decreaseAttribute(AttributeEnum.ATK, currentATK - ATK);   
         }
+
     }
 
     /** Sets the DEF attribute value. */
     protected void setDEF(int DEF){
+        if(DEF < 0){
+            throw new IllegalArgumentException("DEF cannot be negative");
+        }
         int currentDEF = this.getDEF();
         if(DEF > currentDEF){
             this.attributes.increaseAttribute(AttributeEnum.DEF, DEF - currentDEF  );
@@ -253,6 +263,9 @@ public abstract class RPGClass {
 
     /** Sets the CHA attribute value. */
     protected void setCHA(int CHA){
+        if (CHA < 0) {
+            throw new IllegalArgumentException("CHA cannot be negative");
+        }
         int currentCHA = this.getCHA();
         if(CHA > currentCHA){
             this.attributes.increaseAttribute(AttributeEnum.CHA, CHA - currentCHA  );
@@ -263,6 +276,9 @@ public abstract class RPGClass {
 
     /** Sets the ALC attribute value. */
     protected void setALC(int ALC){
+        if (ALC < 0) {
+            throw new IllegalArgumentException("ALC cannot be negative");
+        }
         int currentALC = this.getALC();
         if(ALC > currentALC){
             this.attributes.increaseAttribute(AttributeEnum.ALC, ALC - currentALC  );
@@ -273,6 +289,9 @@ public abstract class RPGClass {
 
     /** Sets the VIS attribute value. */
     protected void setVIS(int VIS){
+        if (VIS < 0) {
+            throw new IllegalArgumentException("VIS cannot be negative");
+        }
         int currentVIS = this.getVIS();
         if(VIS > currentVIS){
             this.attributes.increaseAttribute(AttributeEnum.VIS, VIS - currentVIS  );
