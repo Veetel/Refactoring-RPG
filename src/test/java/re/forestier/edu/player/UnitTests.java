@@ -517,5 +517,20 @@ public class UnitTests {
         }
 
     }
+    @Nested
+    class PlayerStatus{
+        @Test
+        void mustBeKO() {
+            Player p = new Player("Florian", "Grognak le barbare", new Archer(1), 100, new Inventory(TEST_MAX_WEIGHT));
+            p.removeHealth(100);
+            assertTrue(p.isKO());
+        }
+        @Test
+        void mustNotBeKO() {
+            Player p = new Player("Florian", "Grognak le barbare", new Archer(1), 100, new Inventory(TEST_MAX_WEIGHT));
+            p.removeHealth(50);
+            assertFalse(p.isKO()); 
+        }
+    }
 
 }
