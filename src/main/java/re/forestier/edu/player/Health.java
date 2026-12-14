@@ -34,11 +34,24 @@ final class Health {
         this.currenthealthpoints -= amount;
     }
 
+    /**
+     * Checks if the player is knocked out (health points are zero).
+     * @return true if the player is knocked out, false otherwise
+     */
     boolean isKO() {
         return this.currenthealthpoints == 0;
     }
 
+    /**
+     * Heals the player by a specified amount, ensuring that health does not exceed the maximum.
+     * If the healing amount would exceed the maximum health, the player's health is set to the maximum.
+     * @param amount the number of health points to heal
+     * @throws IllegalArgumentException if the healing amount is negative
+     */
     void heal(int amount) {
+        if (amount < 0) {
+            throw new IllegalArgumentException("Amount can't be negative!");
+        }
         if (this.currenthealthpoints + amount > this.healthpointsMax) {
             this.currenthealthpoints = this.healthpointsMax;
         } else {
@@ -46,6 +59,9 @@ final class Health {
         }
     }
 
+    /**
+     * Heals the player to full health.
+     */
     void heal() {
         this.currenthealthpoints = this.healthpointsMax;
     }
@@ -58,6 +74,10 @@ final class Health {
         return this.currenthealthpoints;
     }
 
+    /**
+     *
+     * @return the maximum health points of the player without side effects
+     */
     int getMaxHP(){
         return this.healthpointsMax;
     }

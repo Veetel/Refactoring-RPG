@@ -5,9 +5,6 @@ import java.util.Locale;
 
 import re.forestier.edu.inventory.Inventory;
 import re.forestier.edu.inventory.Item;
-import re.forestier.edu.rpgclasses.Adventurer;
-import re.forestier.edu.rpgclasses.Archer;
-import re.forestier.edu.rpgclasses.Dwarf;
 import re.forestier.edu.rpgclasses.RPGClass;
 
 /**

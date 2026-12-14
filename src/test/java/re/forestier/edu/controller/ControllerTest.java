@@ -4,7 +4,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import org.junit.jupiter.api.Test;
 
-import re.forestier.edu.controller.Controller;
 import re.forestier.edu.inventory.Inventory;
 import re.forestier.edu.inventory.Item;
 import re.forestier.edu.player.Player;

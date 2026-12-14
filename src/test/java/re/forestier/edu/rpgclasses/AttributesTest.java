@@ -5,8 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
-import re.forestier.edu.rpgclasses.AttributeEnum;
-import re.forestier.edu.rpgclasses.Attributes;
+
 
 public class AttributesTest {
 

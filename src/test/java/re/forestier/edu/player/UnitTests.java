@@ -14,10 +14,8 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import re.forestier.edu.controller.Controller;
 import re.forestier.edu.inventory.Inventory;
 import re.forestier.edu.inventory.Item;
-import re.forestier.edu.player.Player;
 import re.forestier.edu.rpgclasses.Adventurer;
 import re.forestier.edu.rpgclasses.Archer;
-import re.forestier.edu.rpgclasses.AttributeEnum;
 import re.forestier.edu.rpgclasses.Dwarf;
 import re.forestier.edu.rpgclasses.Goblin;
 import re.forestier.edu.rpgclasses.RPGClass;
@@ -33,7 +31,6 @@ public class UnitTests {
     // Maximum carrying weight used by these tests, in grams (10 kg).
     private static final int TEST_MAX_WEIGHT = 10_000;
 
-    private static final String[] CLASSES = { "ADVENTURER", "ARCHER", "DWARF" };
 
     private Player newPlayer(RPGClass avatarClass, int money) {
         return new Player("Florian", "Grognak le barbare", avatarClass, money, new Inventory(TEST_MAX_WEIGHT));

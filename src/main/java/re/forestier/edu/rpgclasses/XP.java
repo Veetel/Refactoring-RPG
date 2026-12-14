@@ -59,7 +59,6 @@ final class XP {
 
         int previousLevel = this.retrieveLevel();
         this.currentXP += xp;
-        int newLevel = this.retrieveLevel();
 
         return retrieveLevel() > previousLevel;
     }
