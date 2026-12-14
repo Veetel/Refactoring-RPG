@@ -167,6 +167,7 @@ public class RPGClassesPackageTest {
             assertThrows(IllegalArgumentException.class, () -> goblin.setATF(-1));
         }
 
+
         @Test
         void mustCorrectySetINTDecreased() {
             RPGClass adventurer = new Adventurer(1);
@@ -217,7 +218,40 @@ public class RPGClassesPackageTest {
             goblin.setATF(goblin.getATF() - 3);
             assertEquals(2, goblin.getATF());
         }
-        
+
+        @Test
+        void mustKeepAtkWhenSettingItsCurrentValue() {
+            RPGClass adventurer = new Adventurer(1);
+            int currentATK = adventurer.getATK();
+            adventurer.setATK(currentATK);
+            assertEquals(currentATK, adventurer.getATK());
+        }
+
+        @Test
+        void mustKeepIntWhenSettingItsCurrentValue() {
+            RPGClass adventurer = new Adventurer(1);
+            int currentINT = adventurer.getINT();
+            adventurer.setINT(currentINT);
+            assertEquals(currentINT, adventurer.getINT());
+        }
+
+        @Test
+        void mustKeepDefWhenSettingItsCurrentValue() {
+            RPGClass adventurer = new Adventurer(1);
+            int currentDEF = adventurer.getDEF();
+            adventurer.setDEF(currentDEF);
+            assertEquals(currentDEF, adventurer.getDEF());
+        }
+
+        @Test
+        void mustKeepChaWhenSettingItsCurrentValue() {
+            RPGClass adventurer = new Adventurer(1);
+            int currentCHA = adventurer.getCHA();
+            adventurer.setCHA(currentCHA);
+            assertEquals(currentCHA, adventurer.getCHA());
+        }
+
+
 
         @Test
         void mustHaveCorrectCumulativeStatsAfter() {
@@ -237,6 +271,7 @@ public class RPGClassesPackageTest {
             assertEquals(0, adventurer.getVIS());
 
         }
+
 
         @Test
         void cannotHaveCumulativeStatsBelowZeroAfterLevelUps() {
@@ -304,5 +339,111 @@ public class RPGClassesPackageTest {
         assertEquals("Archer", archer.getClassName());
         assertEquals("The Archer is a class that uses bow and arrows", archer.getClassDescription());
     }
+
+    @Nested
+    class RPGClassUpdateStatsAfterLevelUpTest {
+        @Test
+        void mustUpdateStatsCorrectlyAfterLevelUp() {
+            RPGClass adventurer = new Adventurer(1);
+            RPGClass dwarf = new Dwarf(1);
+            Goblin goblin = new Goblin(1);
+            RPGClass archer = new Archer(1);
+
+            adventurer.levelUp();
+            dwarf.levelUp();
+            goblin.levelUp();
+            archer.levelUp();
+
+            assertEquals(2, adventurer.getINT());
+            assertEquals(3, adventurer.getCHA());
+            assertEquals(3, adventurer.getATK());
+            assertEquals(0, adventurer.getALC());
+            assertEquals(1, adventurer.getDEF());
+            assertEquals(0, adventurer.getVIS());
+
+            assertEquals(1, dwarf.getINT());
+            assertEquals(5, dwarf.getALC());
+            assertEquals(3, dwarf.getATK());
+            assertEquals(1, dwarf.getDEF());
+            assertEquals(0, dwarf.getCHA());
+            assertEquals(0, dwarf.getVIS());
+
+            assertEquals(2, goblin.getINT());
+            assertEquals(4, goblin.getALC());
+            assertEquals(2, goblin.getATK());
+            assertEquals(0, goblin.getDEF());
+            assertEquals(0, goblin.getCHA());
+            assertEquals(0, goblin.getVIS());
+            assertEquals(3, goblin.getATF());
+
+            assertEquals(1, archer.getINT());
+            assertEquals(0, archer.getALC());
+            assertEquals(3, archer.getATK());
+            assertEquals(1, archer.getDEF());
+            assertEquals(2, archer.getCHA());
+            assertEquals(3, archer.getVIS());
+        }
+
+        @Test
+        void mustKeepStatsAfterLevelFive() {
+            RPGClass adventurer = new Adventurer(5);
+            RPGClass dwarf = new Dwarf(5);
+            Goblin goblin = new Goblin(5);
+
+            var adventurerStats = adventurer.getStats();
+            var dwarfStats = dwarf.getStats();
+            var goblinStats = goblin.getStats();
+
+            adventurer.levelUp();
+            dwarf.levelUp();
+            goblin.levelUp();
+
+            assertEquals(6, adventurer.getLevel());
+            assertEquals(adventurerStats, adventurer.getStats());
+            assertEquals(6, dwarf.getLevel());
+            assertEquals(dwarfStats, dwarf.getStats());
+            assertEquals(6, goblin.getLevel());
+            assertEquals(goblinStats, goblin.getStats());
+        }
+
+        @Test
+        void mustRestoreStateAfterCumulativeLevelHistory() {
+            RPGClass adventurer = new Adventurer(3);
+            var levelBefore = adventurer.getLevel();
+            var statsBefore = adventurer.getStats();
+
+            adventurer.Cumulative1AbilitiesPerTypeAndLevel();
+
+            assertEquals(levelBefore, adventurer.getLevel());
+            assertEquals(statsBefore, adventurer.getStats());
+        }
+
+
+    }
+    @Nested
+    class XPtest{
+
+        @Test
+        void mustCreateXPDefault(){
+            XP xp = new XP();
+            assertEquals(0, xp.getValue());
+        }
+
+        @Test
+        void mustReturnXPValue(){
+            RPGClass adventurer = new Adventurer(1);
+            adventurer.getXP();
+            assertEquals(0, adventurer.getXP().getValue());
+        }
+
+        @Test
+        void mustFormatXPAsText() {
+            XP xp = new XP();
+            xp.addXp(15);
+            assertEquals("15", xp.toString());
+        }
+
+    }
+
 
 }

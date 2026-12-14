@@ -72,7 +72,15 @@ public class AttributesTest {
             assertEquals(0, attributes.seeAttribute(AttributeEnum.DEF));
         }
         
-        
+        @Test
+        void cannotDecreaseAttributeBelowZero() {
+            var attributes = new Attributes();
+            attributes.increaseAttribute(AttributeEnum.ATK, 5);
+            
+            assertThrows(IllegalArgumentException.class, () -> {
+                attributes.decreaseAttribute(AttributeEnum.ATK, 10); // Attempt to decrease below zero
+            });
+        }
       
     }
 

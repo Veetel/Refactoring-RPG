@@ -19,6 +19,7 @@ import re.forestier.edu.rpgclasses.Archer;
 import re.forestier.edu.rpgclasses.Dwarf;
 import re.forestier.edu.rpgclasses.Goblin;
 import re.forestier.edu.rpgclasses.RPGClass;
+import re.forestier.edu.player.Player;
 
 /**
  * 
@@ -45,6 +46,16 @@ public class UnitTests {
             Player player = new Player("Florian", "Grognak le barbare",new Adventurer(1), 100, new Inventory(TEST_MAX_WEIGHT));
             assertThat(player.playerName, is("Florian"));
         }
+        @Test
+        void cannotCreatePlayerWithNegativeMoney() {
+            assertThrows(IllegalArgumentException.class, () -> new Player("Florian", "Grognak le barbare", new Adventurer(1), -1, new Inventory(TEST_MAX_WEIGHT)));
+        }
+        @Test
+        void mustCreateWalletWithZeroMoney() {
+            Wallet wallet = new Wallet();
+            assertEquals(0, wallet.getAmount());
+        }
+
 
         @Test
         void mustCreatePlayerWithAvatarClass() {
@@ -386,6 +397,8 @@ public class UnitTests {
     @DisplayName("Inventory and sales")
     class InventoryTests {
 
+
+
         @Test
         @DisplayName("Must reject a negative inventory capacity")
         void cannotHavetNegativeInventoryCapacity() {
@@ -405,6 +418,34 @@ public class UnitTests {
                 return;
             }
             fail("Expected IllegalArgumentException to be thrown");
+        }
+
+        @Test
+        @DisplayName("Must accept items that differ in any duplicate property")
+        void mustAcceptNonDuplicateItemsWithMatchingProperties() {
+            Inventory inventory = new Inventory(TEST_MAX_WEIGHT);
+            inventory.addItem(new Item("Potion", "Health", 10, 5));
+            inventory.addItem(new Item("Sword", "Health", 10, 5));
+            Player player = new Player("Florian", "Grognak le barbare", new Adventurer(1), 100, inventory);
+            assertEquals("Florian", player.playerName);
+
+            inventory = new Inventory(TEST_MAX_WEIGHT);
+            inventory.addItem(new Item("Potion", "Health", 10, 5));
+            inventory.addItem(new Item("Potion", "Mana", 10, 5));
+            player = new Player("Florian", "Grognak le barbare", new Adventurer(1), 100, inventory);
+            assertEquals("Florian", player.playerName);
+
+            inventory = new Inventory(TEST_MAX_WEIGHT);
+            inventory.addItem(new Item("Potion", "Health", 10, 5));
+            inventory.addItem(new Item("Potion", "Health", 11, 5));
+            player = new Player("Florian", "Grognak le barbare", new Adventurer(1), 100, inventory);
+            assertEquals("Florian", player.playerName);
+
+            inventory = new Inventory(TEST_MAX_WEIGHT);
+            inventory.addItem(new Item("Potion", "Health", 10, 5));
+            inventory.addItem(new Item("Potion", "Health", 10, 6));
+            player = new Player("Florian", "Grognak le barbare", new Adventurer(1), 100, inventory);
+            assertEquals("Florian", player.playerName);
         }
 
         @Test
@@ -527,6 +568,31 @@ public class UnitTests {
             Player p = new Player("Florian", "Grognak le barbare", new Archer(1), 100, new Inventory(TEST_MAX_WEIGHT));
             p.removeHealth(50);
             assertFalse(p.isKO()); 
+        }
+        @Test
+        void mustReturnRPGClass() {
+            Player p = new Player("Florian", "Grognak le barbare", new Archer(1), 100, new Inventory(TEST_MAX_WEIGHT));
+            assertTrue(p.getRPGClass() instanceof Archer);
+        }
+
+        @Test
+        void mustReturnMaxHealthPointsAfterHealingMuchThanMaxHealthPoints() {
+            Player p = new Player("Florian", "Grognak le barbare", new Archer(1), 100, new Inventory(TEST_MAX_WEIGHT));
+            p.heal(1000);
+            assertEquals(p.getMaxHealthPoints(), p.getHealthPoints());
+        }
+        
+        @Test
+        void mustReturnMaxHealthPointsAfterHealing() {
+            Player p = new Player("Florian", "Grognak le barbare", new Archer(1), 100, new Inventory(TEST_MAX_WEIGHT));
+            p.removeHealth(50);
+            p.heal(30);
+            assertEquals(80, p.getHealthPoints());
+        }
+        @Test
+        void cannotHealWithNegativeAmount() {
+            Player p = new Player("Florian", "Grognak le barbare", new Archer(1), 100, new Inventory(TEST_MAX_WEIGHT));
+            assertThrows(IllegalArgumentException.class, () -> p.heal(-10));
         }
     }
 

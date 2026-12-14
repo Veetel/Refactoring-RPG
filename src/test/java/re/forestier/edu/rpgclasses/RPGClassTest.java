@@ -8,7 +8,6 @@ import org.junit.jupiter.api.Test;
 
 import java.util.Map;
 
-import re.forestier.edu.player.UpdatePlayer;
 
 
 
@@ -74,13 +73,17 @@ public class RPGClassTest {
      */
     void testArcherCompatibility(){
 
-        var expectedByLevel = UpdatePlayer.abilitiesPerTypeAndLevel().get("ARCHER");
-        var archer = new Archer(3);   
-        var abilities = archer.abilitiesPerTypeAndLevel(); // populate level history
-        abilities.get(3).put("ATK", 3); // Fix the bug in the legacy code where ATK was set twice at level 3
-        assertEquals(expectedByLevel, abilities); // check compatibility with legacy code
+        var expectedByLevel = Map.of(
+            1, Map.of("INT", 1, "ATK", 3, "CHA", 1, "VIS", 3),
+            2, Map.of("DEF", 1, "CHA", 2),
+            3, Map.<String, Integer>of(),
+            4, Map.of("DEF", 2),
+            5, Map.of("ATK", 4)
+);
 
-        
+        var archer = new Archer(3);
+        var abilities = archer.abilitiesPerTypeAndLevel();
+        assertEquals(expectedByLevel, abilities);
     }
 
     @Test 
@@ -123,7 +126,13 @@ public class RPGClassTest {
 
     void testAdventurerCompatibility(){
 
-        var expectedByLevel = UpdatePlayer.abilitiesPerTypeAndLevel().get("ADVENTURER");
+    var expectedByLevel = Map.of(
+    1, Map.of("INT", 1, "DEF", 1, "ATK", 3, "CHA", 2),
+    2, Map.of("INT", 2, "CHA", 3),
+    3, Map.of("ATK", 5, "ALC", 1),
+    4, Map.of("DEF", 3),
+    5, Map.of("VIS", 1, "DEF", 4)
+);
         var adventurer = new Adventurer(3);
         var abilities = adventurer.abilitiesPerTypeAndLevel(); // populate level history
         assertEquals(expectedByLevel, abilities); // check compatibility with
@@ -150,10 +159,17 @@ public class RPGClassTest {
         @Test
         @DisplayName("Test getStats and legacy compatibility for Dwarf")
         void testDwarfCompatibility() {
-            var expectedByLevel = UpdatePlayer.abilitiesPerTypeAndLevel().get("DWARF");
+            var expectedByLevel = Map.of(
+                1, Map.of("ALC", 4, "INT", 1, "ATK", 3),
+                2, Map.of("DEF", 1, "ALC", 5),
+                3, Map.of("ATK", 4),
+                4, Map.of("DEF", 2),
+                5, Map.of("CHA", 1)
+            );
+
             var dwarf = new Dwarf(3);
-            var abilities = dwarf.abilitiesPerTypeAndLevel(); // populate level history
-            assertEquals(expectedByLevel, abilities); // check compatibility with
+            var abilities = dwarf.abilitiesPerTypeAndLevel();
+            assertEquals(expectedByLevel, abilities);
     
         }
 

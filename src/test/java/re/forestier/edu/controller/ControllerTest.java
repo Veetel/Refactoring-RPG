@@ -10,6 +10,7 @@ import re.forestier.edu.player.Player;
 import re.forestier.edu.rpgclasses.Adventurer;
 import re.forestier.edu.rpgclasses.Archer;
 import re.forestier.edu.rpgclasses.Dwarf;
+import re.forestier.edu.rpgclasses.Goblin;
 import re.forestier.edu.rpgclasses.RPGClass;
 
 class ControllerTest {
@@ -88,6 +89,15 @@ class ControllerTest {
         controller.updateAtEndOfTurn(player);
 
         assertEquals(22, player.getHealthPoints());
+    }
+
+    @Test
+    void goblinDoesNotRecoverHealth() {
+        Player player = newPlayer(new Goblin(1), 20);
+
+        controller.updateAtEndOfTurn(player);
+
+        assertEquals(20, player.getHealthPoints());
     }
 
     @Test
