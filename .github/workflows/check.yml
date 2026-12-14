@@ -26,7 +26,7 @@ jobs:
         run: |
           if [ -f "build/reports/jacoco/test/jacocoTestReport.csv" ]; then
             echo "Coverage report found."
-            COVERAGE=$(awk -F, 'NR>1 {sum+=$NF} END {print sum/NR*100}' build/reports/jacoco/test/jacocoTestReport.csv)
+            COVERAGE=$(LC_ALL=C awk -F, 'NR > 1 { missed += $8; covered += $9 } END { total = missed + covered; if (total == 0) exit 1; printf "%.2f", covered / total * 100 }' build/reports/jacoco/test/jacocoTestReport.csv)
             echo "Coverage: $COVERAGE%"
             if (( $(echo "$COVERAGE < 80" | bc -l) )); then
               echo "Code coverage is below the required threshold of 80%."

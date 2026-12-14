@@ -28,6 +28,12 @@ test {
 
 }
 
+jacocoTestReport {
+    reports {
+        csv.required = true
+    }
+}
+
 jacocoTestCoverageVerification {
     violationRules {
         rule {
