@@ -19,7 +19,7 @@ public class Affichage {
         result.append("\nNiveau : ")
                 .append(player.retrieveLevel())
                 .append(" (XP totale : ")
-                .append(player.xp)
+                .append(player.getXp())
                 .append(")");
 
         result.append("\n\nCapacités :");
