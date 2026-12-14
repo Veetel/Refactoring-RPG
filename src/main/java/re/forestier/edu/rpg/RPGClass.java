@@ -284,4 +284,33 @@ public abstract class RPGClass {
         
         return this.level;
     }
+
+    XP getXP() {
+        return this.attributes.getXP();
+    }
+
+    int getXPValue() {
+        return this.attributes.getXP().getValue();
+    }
+
+    /**
+     * Adds XP to the character and updates the level accordingly.
+     *  If the character levels up, the subclass's updateStatsAfterLevelUp() method is 
+     *  called to apply the appropriate stat changes. 
+     * 
+     * @param xp the amount of XP to add; must be non-negative
+     * @return true if the character leveled up
+     */
+    boolean addXP(int xp) {
+        boolean leveledUp = this.attributes.getXP().addXp(xp);
+        int targetLevel = this.attributes.getXP().retrieveLevel();
+        while (this.level < targetLevel) {
+            levelUp();
+        }
+        return leveledUp;
+    }
+
+    Item getRandomReward() {
+        return this.attributes.getXP().grantRandomItem();
+    }
 }

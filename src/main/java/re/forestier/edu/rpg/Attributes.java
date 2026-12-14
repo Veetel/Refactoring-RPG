@@ -9,6 +9,7 @@ import java.util.HashMap;
 public class Attributes {
 
     private HashMap<AttributeEnum, Integer> attributes;
+    private final XP xp;
 
 
     public Attributes() {
@@ -16,6 +17,7 @@ public class Attributes {
         for (AttributeEnum attribute : AttributeEnum.values()) {
             attributes.put(attribute, 0);
         }
+        this.xp = new XP();
     }
 
     /**
@@ -69,6 +71,9 @@ public class Attributes {
         return attributes.get(attribute); 
     }
 
+    XP getXP() {
+        return this.xp;
+    }
 
 
 
