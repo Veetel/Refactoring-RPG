@@ -15,9 +15,7 @@ public class Player {
 
     public Wallet wallet;
 
-    public int healthpoints;
-    public int currenthealthpoints;
-    protected int xp;
+    public Health healthpoints;
 
     public HashMap<String, Integer> abilities;
     public final Inventory inventory;
@@ -39,6 +37,7 @@ public class Player {
         PlayerValidator.validate(
                 money, inventory, playerName, avatar_name, avatarClass);
 
+        this.healthpoints = new Health(100);
         this.playerName = playerName;
         this.Avatar_name = avatar_name;
         this.AvatarClass = avatarClass;
@@ -85,12 +84,12 @@ public class Player {
      * @return the level of the player, between 1 and 5
      */
     public int retrieveLevel() {
-        return PlayerProgression.retrieveLevel(this.xp);
+        return this.AvatarClass.getXP().retrieveLevel();
     }
 
     /** @return the current xp of the player */
     public int getXp() {
-        return this.xp;
+        return this.AvatarClass.getXP().getValue();
     }
 
     /**
@@ -104,7 +103,13 @@ public class Player {
      * @throws IllegalArgumentException if the xp is negative
      */
     public boolean addXp(int xp) {
-        return PlayerProgression.addXp(this, xp);
+        boolean levelUp = this.AvatarClass.addXP(xp);
+        if(!levelUp) {
+            return false;
+        }
+        updateAbilities();
+        addItem(this.AvatarClass.getRandomReward());
+        return true;
     }
 
     /**
@@ -114,7 +119,7 @@ public class Player {
      * @throws IllegalArgumentException if the resulting health is negative
      */
     public void removeHealth(int amount) {
-        PlayerHealth.removeHealth(this, amount);
+        this.healthpoints.removeHealth(amount);
     }
 
     /**
