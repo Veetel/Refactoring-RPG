@@ -13,7 +13,7 @@ import re.forestier.edu.rpgclasses.Archer;
 import re.forestier.edu.rpgclasses.Adventurer;
 import re.forestier.edu.rpgclasses.Dwarf;
 import re.forestier.edu.rpgclasses.Goblin;
-
+import re.forestier.edu.rpgclasses.RPGClass;
 
 
 
@@ -247,5 +247,8 @@ public class RPGClassTest {
             assertEquals("INT : 2\nATK : 2\nDEF : 0\nCHA : 0\nALC : 1\nVIS : 0\nATF : 0", goblin.getStatsToString());
         }
 
+        
+
     }
+
 }

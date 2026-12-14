@@ -56,7 +56,7 @@ public class Goblin extends RPGClass {
         }
     }
 
-    private void setATF(int value) {
+    protected  void setATF(int value) {
         if (value < 0) {
             throw new IllegalArgumentException("ATF cannot be negative");
         }
@@ -95,5 +95,9 @@ public class Goblin extends RPGClass {
         stats.put("ATF", this.ATF);
         return stats;
     }
-    
+    protected int getATF() {
+        return this.ATF;
+    }
+
+
 }
