@@ -59,7 +59,7 @@ public class UnitTests {
         @DisplayName("Must allow zero initial money")
         void mustAllowZeroInitialMoney() {
             Player p = new Player("Florian", "Grognak le barbare", new Archer(1), 0, new Inventory(TEST_MAX_WEIGHT));
-            assertEquals(0, p.money.intValue());
+            assertEquals(0, p.getAmount());
         }
 
         @Test
@@ -152,7 +152,7 @@ public class UnitTests {
         void mustAddMoney() {
             Player p = newPlayer(new Archer(1), 100);
             p.addMoney(20);
-            assertEquals(120, p.money.intValue());
+            assertEquals(120, p.getAmount());
         }
 
         @Test
@@ -160,7 +160,7 @@ public class UnitTests {
         void mustKeepBalanceWhenAddingZeroMoney() {
             Player p = new Player("Florian", "Grognak le barbare", new Archer(1), 100, new Inventory(TEST_MAX_WEIGHT));
             p.addMoney(0);
-            assertEquals(100, p.money.intValue());
+            assertEquals(100, p.getAmount());
         }
 
         @Test
@@ -168,7 +168,7 @@ public class UnitTests {
         void cannotAddNegativeMoney() {
             Player p = new Player("Florian", "Grognak le barbare", new Archer(1), 100, new Inventory(TEST_MAX_WEIGHT));
             assertThrows(IllegalArgumentException.class, () -> p.addMoney(-1));
-            assertEquals(100, p.money.intValue());
+            assertEquals(100, p.getAmount());
         }
 
         @Test
@@ -176,7 +176,7 @@ public class UnitTests {
         void mustRemoveMoney() {
             Player p = new Player("Florian", "Grognak le barbare", new Archer(1), 100, new Inventory(TEST_MAX_WEIGHT));
             p.removeMoney(20);
-            assertEquals(80, p.money.intValue());
+            assertEquals(80, p.getAmount());
         }
 
         @Test
@@ -184,7 +184,7 @@ public class UnitTests {
         void mustAllowRemovingFullBalance() {
             Player p = new Player("Florian", "Grognak le barbare", new Archer(1), 100, new Inventory(TEST_MAX_WEIGHT));
             p.removeMoney(100);
-            assertEquals(0, p.money.intValue());
+            assertEquals(0, p.getAmount());
         }
 
     }
@@ -216,18 +216,20 @@ public class UnitTests {
         @DisplayName("Must remove health")
         void mustRemoveHealth() {
             Player p = new Player("Florian", "Grognak le barbare", new Archer(1), 100, new Inventory(TEST_MAX_WEIGHT));
-            p.currenthealthpoints = 50;
+            p.heal();
+            p.removeHealth(50);
+
             p.removeHealth(20);
-            assertEquals(30, p.currenthealthpoints);
+            assertEquals(30, p.getHealthPoints());
         }
 
         @Test
         @DisplayName("Must allow removing all health")
         void mustAllowRemovingAllHealth() {
             Player p = new Player("Florian", "Grognak le barbare", new Archer(1), 100, new Inventory(TEST_MAX_WEIGHT));
-            p.currenthealthpoints = 50;
             p.removeHealth(50);
-            assertEquals(0, p.currenthealthpoints);
+            p.removeHealth(50);
+            assertEquals(0, p.getHealthPoints());
         }
 
     }
@@ -413,7 +415,7 @@ public class UnitTests {
             p.addItem(item);
 
             assertEquals(true, p.sell(item));
-            assertEquals(120, p.money.intValue());
+            assertEquals(120, p.getAmount());
             assertEquals(0, p.inventory.getItems().size());
             assertEquals(0, p.inventory.getCurrentWeight());
         }
@@ -426,7 +428,7 @@ public class UnitTests {
             assertTrue(p.addItem(ownedItem));
 
             assertFalse(p.sell(new Item("Potion", "", 250, 20)));
-            assertEquals(100, p.money.intValue());
+            assertEquals(100, p.getAmount());
             assertEquals(1, p.inventory.getItems().size());
             assertEquals(ownedItem, p.inventory.getItems().get(0));
             assertEquals(750, p.inventory.getCurrentWeight());
@@ -441,7 +443,7 @@ public class UnitTests {
 
             assertEquals(true, p.sell(item));
             assertFalse(p.sell(item));
-            assertEquals(120, p.money.intValue());
+            assertEquals(120, p.getAmount());
             assertEquals(0, p.inventory.getItems().size());
         }
 
@@ -451,7 +453,7 @@ public class UnitTests {
             Player p = new Player("Florian", "Grognak le barbare", new Archer(1), 100, new Inventory(TEST_MAX_WEIGHT));
 
             assertThrows(IllegalArgumentException.class, () -> p.sell(null));
-            assertEquals(100, p.money.intValue());
+            assertEquals(100, p.getAmount());
         }
 
         @Test
@@ -463,7 +465,7 @@ public class UnitTests {
             assertTrue(p.addItem(item));
 
             assertThrows(ArithmeticException.class, () -> p.sell(item));
-            assertEquals(initialBalance, p.money.intValue());
+            assertEquals(initialBalance, p.getAmount());
             assertEquals(1, p.inventory.getItems().size());
             assertEquals(item, p.inventory.getItems().get(0));
         }
@@ -492,14 +494,13 @@ public class UnitTests {
         @DisplayName("Must update Archer health at end of turn")
         void mustUpdateArcherAtEndOfTurn() {
             Player p = new Player("Florian", "Grognak le barbare", new Archer(1), 100, new Inventory(TEST_MAX_WEIGHT));
-            p.healthpoints = 100;
-            p.currenthealthpoints = 5;
+            p.removeHealth(95);
             p.addXp(20);
             assertEquals(20, p.getXp());
             assertEquals("ARCHER", p.getAvatarClass());
             assertEquals(2, p.retrieveLevel());
             UpdatePlayer.majFinDeTour(p);
-            assertEquals(6, p.currenthealthpoints);
+            assertEquals(6, p.getHealthPoints());
         }
 
     }
