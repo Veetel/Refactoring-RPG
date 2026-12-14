@@ -19,6 +19,7 @@ import re.forestier.edu.rpgclasses.Adventurer;
 import re.forestier.edu.rpgclasses.Archer;
 import re.forestier.edu.rpgclasses.AttributeEnum;
 import re.forestier.edu.rpgclasses.Dwarf;
+import re.forestier.edu.rpgclasses.Goblin;
 import re.forestier.edu.rpgclasses.RPGClass;
 
 /**
@@ -46,6 +47,18 @@ public class UnitTests {
         void mustCreatePlayerWithName() {
             Player player = new Player("Florian", "Grognak le barbare",new Adventurer(1), 100, new Inventory(TEST_MAX_WEIGHT));
             assertThat(player.playerName, is("Florian"));
+        }
+
+        @Test
+        void mustCreatePlayerWithAvatarClass() {
+            Player player = new Player("Florian", "Grognak le barbare", new Adventurer(1), 100, new Inventory(TEST_MAX_WEIGHT));
+            Player player2 = new Player("Florian", "Grognak le barbare", new Dwarf(1), 100, new Inventory(TEST_MAX_WEIGHT));
+            Player player3 = new Player("Florian", "Grognak le barbare", new Goblin(1), 100, new Inventory(TEST_MAX_WEIGHT));
+            Player player4 = new Player("Florian", "Grognak le barbare", new Archer(1), 100, new Inventory(TEST_MAX_WEIGHT));
+            assertThat("Adventurer failed",player.getAvatarClass(), is("ADVENTURER"));
+            assertThat("Dwarf failed",player2.getAvatarClass(), is("DWARF"));
+            assertThat("Goblin failed",player3.getAvatarClass(), is("GOBLIN"));
+            assertThat("Archer failed",player4.getAvatarClass(), is("ARCHER"));
         }
 
         @Test
