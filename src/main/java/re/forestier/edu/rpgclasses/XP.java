@@ -1,6 +1,9 @@
-package re.forestier.edu.rpg;
+package re.forestier.edu.rpgclasses;
 
 import java.util.Random;
+
+import re.forestier.edu.inventory.Item;
+import re.forestier.edu.inventory.ItemCatalog;
 
 /**
  * Handles the player's experience and level-up effects.

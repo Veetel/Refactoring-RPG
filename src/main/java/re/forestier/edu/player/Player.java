@@ -1,7 +1,14 @@
-package re.forestier.edu.rpg;
+package re.forestier.edu.player;
 
 import java.util.HashMap;
 import java.util.Locale;
+
+import re.forestier.edu.inventory.Inventory;
+import re.forestier.edu.inventory.Item;
+import re.forestier.edu.rpgclasses.Adventurer;
+import re.forestier.edu.rpgclasses.Archer;
+import re.forestier.edu.rpgclasses.Dwarf;
+import re.forestier.edu.rpgclasses.RPGClass;
 
 /**
  * A player of the RPG, identified by a name and an avatar.
@@ -84,12 +91,12 @@ public class Player {
      * @return the level of the player, between 1 and 5
      */
     public int retrieveLevel() {
-        return this.AvatarClass.getXP().retrieveLevel();
+        return this.AvatarClass.getXPLevel();
     }
 
     /** @return the current xp of the player */
     public int getXp() {
-        return this.AvatarClass.getXP().getValue();
+        return this.AvatarClass.getXPValue();
     }
 
     /**

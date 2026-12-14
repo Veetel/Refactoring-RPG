@@ -8,11 +8,11 @@ import org.junit.jupiter.api.Test;
 
 import java.util.Map;
 
-import re.forestier.edu.rpg.UpdatePlayer;
-import re.forestier.edu.rpg.Archer;
-import re.forestier.edu.rpg.Adventurer;
-import re.forestier.edu.rpg.Dwarf;
-import re.forestier.edu.rpg.Goblin;
+import re.forestier.edu.player.UpdatePlayer;
+import re.forestier.edu.rpgclasses.Archer;
+import re.forestier.edu.rpgclasses.Adventurer;
+import re.forestier.edu.rpgclasses.Dwarf;
+import re.forestier.edu.rpgclasses.Goblin;
 
 
 

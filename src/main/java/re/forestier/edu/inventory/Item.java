@@ -1,4 +1,4 @@
-package re.forestier.edu.rpg;
+package re.forestier.edu.inventory;
 
 /**
  * Represents an inventory item with a name, description, weight and value.

@@ -1,4 +1,4 @@
-package re.forestier.edu.rpg;
+package re.forestier.edu.inventory;
 
 import java.util.List;
 

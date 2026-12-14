@@ -1,4 +1,4 @@
-package re.forestier.edu.rpg;
+package re.forestier.edu.rpgclasses;
 
 /**
  * RPG character class specializing in ranged combat.

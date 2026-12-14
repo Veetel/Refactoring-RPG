@@ -11,15 +11,15 @@ import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 
-import re.forestier.edu.rpg.UpdatePlayer;
-import re.forestier.edu.rpg.Player;
-import re.forestier.edu.rpg.Inventory;
-import re.forestier.edu.rpg.Item;
-import re.forestier.edu.rpg.Archer;
-import re.forestier.edu.rpg.AttributeEnum;
-import re.forestier.edu.rpg.Adventurer;
-import re.forestier.edu.rpg.Dwarf;
-import re.forestier.edu.rpg.RPGClass;
+import re.forestier.edu.inventory.Inventory;
+import re.forestier.edu.inventory.Item;
+import re.forestier.edu.player.Player;
+import re.forestier.edu.player.UpdatePlayer;
+import re.forestier.edu.rpgclasses.Adventurer;
+import re.forestier.edu.rpgclasses.Archer;
+import re.forestier.edu.rpgclasses.AttributeEnum;
+import re.forestier.edu.rpgclasses.Dwarf;
+import re.forestier.edu.rpgclasses.RPGClass;
 
 /**
  * 

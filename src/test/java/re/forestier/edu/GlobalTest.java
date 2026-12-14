@@ -4,12 +4,12 @@ import static org.approvaltests.Approvals.verify;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import re.forestier.edu.rpg.Affichage;
-import re.forestier.edu.rpg.Player;
-import re.forestier.edu.rpg.Inventory;
-import re.forestier.edu.rpg.Item;
-import re.forestier.edu.rpg.Adventurer;
-import re.forestier.edu.rpg.Archer;
+import re.forestier.edu.affichage.Affichage;
+import re.forestier.edu.inventory.Inventory;
+import re.forestier.edu.inventory.Item;
+import re.forestier.edu.player.Player;
+import re.forestier.edu.rpgclasses.Adventurer;
+import re.forestier.edu.rpgclasses.Archer;
 
 public class GlobalTest {
 

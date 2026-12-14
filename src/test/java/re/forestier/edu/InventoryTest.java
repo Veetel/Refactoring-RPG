@@ -8,8 +8,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import re.forestier.edu.rpg.Inventory;
-import re.forestier.edu.rpg.Item;
+import re.forestier.edu.inventory.Inventory;
+import re.forestier.edu.inventory.Item;
 
 public class InventoryTest {
 

@@ -1,4 +1,6 @@
-package re.forestier.edu.rpg;
+package re.forestier.edu.affichage;
+
+import re.forestier.edu.player.Player;
 
 public class Affichage {
 

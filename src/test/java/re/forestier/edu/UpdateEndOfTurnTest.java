@@ -6,7 +6,10 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Disabled;
 
 
-import re.forestier.edu.rpg.*;
+import re.forestier.edu.inventory.Inventory;
+import re.forestier.edu.player.Player;
+import re.forestier.edu.player.UpdatePlayer;
+import re.forestier.edu.rpgclasses.Dwarf;
 
 
 

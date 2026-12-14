@@ -1,5 +1,7 @@
-package re.forestier.edu.rpg;
+package re.forestier.edu.rpgclasses;
 import java.util.HashMap;
+
+import re.forestier.edu.inventory.Item;
 
 
 /**
@@ -280,7 +282,7 @@ public abstract class RPGClass {
     }
 
     /** @return the character's current level */
-    protected int getLevel(){
+    public int getLevel(){
         
         return this.level;
     }
@@ -289,7 +291,11 @@ public abstract class RPGClass {
         return this.attributes.getXP();
     }
 
-    int getXPValue() {
+    public int getXPLevel() {
+        return this.attributes.getXP().retrieveLevel();
+    }
+
+    public int getXPValue() {
         return this.attributes.getXP().getValue();
     }
 
@@ -301,7 +307,7 @@ public abstract class RPGClass {
      * @param xp the amount of XP to add; must be non-negative
      * @return true if the character leveled up
      */
-    boolean addXP(int xp) {
+    public boolean addXP(int xp) {
         boolean leveledUp = this.attributes.getXP().addXp(xp);
         int targetLevel = this.attributes.getXP().retrieveLevel();
         while (this.level < targetLevel) {
@@ -310,7 +316,7 @@ public abstract class RPGClass {
         return leveledUp;
     }
 
-    Item getRandomReward() {
+    public Item getRandomReward() {
         return this.attributes.getXP().grantRandomItem();
     }
 }

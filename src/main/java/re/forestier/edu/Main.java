@@ -1,8 +1,9 @@
 package re.forestier.edu;
-import re.forestier.edu.rpg.Affichage;
-import re.forestier.edu.rpg.Dwarf;
-import re.forestier.edu.rpg.Player;
-import re.forestier.edu.rpg.Inventory;
+
+import re.forestier.edu.affichage.Affichage;
+import re.forestier.edu.inventory.Inventory;
+import re.forestier.edu.player.Player;
+import re.forestier.edu.rpgclasses.Dwarf;
 
 
 public class Main {
