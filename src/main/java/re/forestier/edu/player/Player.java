@@ -39,10 +39,9 @@ public class Player {
      * @throws IllegalArgumentException if a constructor argument is invalid
      */
     public Player(String playerName, String avatar_name, RPGClass avatarClass,
-            int money, Inventory inventory) {
+            int money, Inventory inventory) throws IllegalArgumentException {
 
-        PlayerValidator.validate(
-                money, inventory, playerName, avatar_name, avatarClass);
+  
 
         this.healthpoints = new Health(100);
         this.playerName = playerName;
@@ -51,6 +50,9 @@ public class Player {
         this.wallet = new Wallet(money);
         this.inventory = inventory;
         this.abilities = this.AvatarClass.abilitiesPerTypeAndLevel().get(this.AvatarClass.getLevel());
+        if(!this.validate()){
+            throw new IllegalArgumentException("Player validation failed!");
+        }
     }
 
     /** @return the avatar class name in the legacy uppercase format */
@@ -205,4 +207,72 @@ public class Player {
     }
 
     
+
+    private boolean validate() {
+
+        if (this.getAmount() < 0) {
+            throw new IllegalArgumentException("Money can't be negative!");
+        }
+
+        if (this.inventory == null) {
+            throw new IllegalArgumentException("Inventory can't be null!");
+        }
+
+        noDuplicateItemsInInventory(this.inventory);
+
+        if (this.playerName == null || this.playerName.isEmpty()) {
+            throw new IllegalArgumentException(
+                    "Player name can't be null or empty!");
+        }
+
+        if (this.Avatar_name == null || this.Avatar_name.isEmpty()) {
+            throw new IllegalArgumentException(
+                    "Avatar name can't be null or empty!");
+        }
+
+        if (this.AvatarClass == null) {
+            throw new IllegalArgumentException(
+                    "Avatar class can't be null or empty!");
+        }
+
+        if (!(this.AvatarClass instanceof Archer)
+                && !(this.AvatarClass instanceof Adventurer)
+                && !(this.AvatarClass instanceof Dwarf)) {
+            throw new IllegalArgumentException(
+                    "Avatar class must be one of the following: "
+                            + "ARCHER, ADVENTURER, DWARF");
+        }
+
+        if (this.AvatarClass.getLevel() != 1) {
+            throw new IllegalArgumentException(
+                    "Avatar class must be at level 1 when creating a player!");
+        }
+
+        return true;
+    }
+
+    /**
+     * Checks that the initial inventory contains no duplicate items.
+     *
+     * @param inventory the inventory to check; must not be null
+     * @throws IllegalArgumentException if two items have identical properties
+     */
+    private void noDuplicateItemsInInventory(Inventory inventory) {
+        var items = inventory.getItems();
+
+        for (int i = 0; i < items.size(); i++) {
+            for (int j = i + 1; j < items.size(); j++) {
+                Item first = items.get(i);
+                Item second = items.get(j);
+
+                if (first.getName().equals(second.getName())
+                        && first.getDescription().equals(second.getDescription())
+                        && first.getWeight() == second.getWeight()
+                        && first.getValue() == second.getValue()) {
+                    throw new IllegalArgumentException(
+                            "Inventory can't have duplicate items!");
+                }
+            }
+        }
+    }
 }
