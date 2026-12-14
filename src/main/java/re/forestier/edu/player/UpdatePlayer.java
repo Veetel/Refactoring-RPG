@@ -96,47 +96,4 @@ public class UpdatePlayer {
         return abilitiesPerTypeAndLevel;
     }
 
-    // majFinDeTour met à jour les points de vie
-    public static void majFinDeTour(Player player) {
-        if(player.isKO()) {
-            System.out.println("Le joueur est KO !");
-            return;
-        }
-
-        if(player.getHealthPoints() < player.getHealthPoints()/2) {
-            if(!player.getAvatarClass().equals("ADVENTURER")) {
-                if(player.getAvatarClass().equals("DWARF")) {
-                    if (player.inventory.getItems().stream().anyMatch(item -> item.getName().equals("Holy Elixir"))) { 
-                        player.heal(1);
-                    }
-                    player.heal(1);
-                } else if(player.getAvatarClass().equals("ADVENTURER")) {
-                    player.heal(2);
-                }
-
-
-                if(player.getAvatarClass().equals("ARCHER")) {
-                    player.heal(1);
-                    if (player.inventory.getItems().stream().anyMatch(item -> item.getName().equals("Magic Bow"))) {
-                        player.heal(player.getHealthPoints()/8-1);
-                    }
-                }
-            } else {
-                player.heal(2);
-                if(player.retrieveLevel() < 3) {
-                    player.removeHealth(1);
-                }
-            }
-        } else if(player.getHealthPoints() >= player.getMaxHealthPoints()/2){
-            if(player.getHealthPoints() >= player.getMaxHealthPoints()) {
-                player.heal();
-                return;
-            }
-        }
-
-
-        if(player.getHealthPoints() >= player.getMaxHealthPoints()) {
-            player.heal();
-        }
-    }
 }
