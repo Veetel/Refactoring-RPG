@@ -63,6 +63,17 @@ public class AttributesTest {
         }
 
 
+        @Test
+        void mustResetAttributes() {
+            var attributes = new Attributes();
+            attributes.increaseAttribute(AttributeEnum.ATK, 5);
+            attributes.increaseAttribute(AttributeEnum.DEF, 3);
+            attributes.reset();
+            assertEquals(0, attributes.seeAttribute(AttributeEnum.ATK));
+            assertEquals(0, attributes.seeAttribute(AttributeEnum.DEF));
+        }
+        
+        
       
     }
 

@@ -168,6 +168,58 @@ public class RPGClassesPackageTest {
         }
 
         @Test
+        void mustCorrectySetINTDecreased() {
+            RPGClass adventurer = new Adventurer(1);
+            adventurer.setINT(5);
+            adventurer.setINT(adventurer.getINT() - 3);
+            assertEquals(2, adventurer.getINT());
+        }
+        @Test
+        void mustCorrectySetDEFDecreased() {
+            RPGClass adventurer = new Adventurer(1);
+            adventurer.setDEF(5);
+            adventurer.setDEF(adventurer.getDEF() - 3);
+            assertEquals(2, adventurer.getDEF());
+        }
+
+        @Test
+        void mustCorrectySetATKDecreased() {
+            RPGClass adventurer = new Adventurer(1);
+            adventurer.setATK(5);
+            adventurer.setATK(adventurer.getATK() - 3);
+            assertEquals(2, adventurer.getATK());
+        }
+        @Test
+        void mustCorrectySetALCDecreased() {
+            RPGClass adventurer = new Adventurer(1);
+            adventurer.setALC(5);
+            adventurer.setALC(adventurer.getALC() - 3);
+            assertEquals(2, adventurer.getALC());
+        }
+        @Test
+        void mustCorrectySetCHADecreased() {
+            RPGClass adventurer = new Adventurer(1);
+            adventurer.setCHA(5);
+            adventurer.setCHA(adventurer.getCHA() - 3);
+            assertEquals(2, adventurer.getCHA());
+        }
+        @Test
+        void mustCorrectySetVISDecreased() {
+            RPGClass adventurer = new Adventurer(1);
+            adventurer.setVIS(5);
+            adventurer.setVIS(adventurer.getVIS() - 3);
+            assertEquals(2, adventurer.getVIS());
+        }
+        @Test
+        void mustCorrectySetATFDecreased() {
+            Goblin goblin = new Goblin(1);
+            goblin.setATF(5);
+            goblin.setATF(goblin.getATF() - 3);
+            assertEquals(2, goblin.getATF());
+        }
+        
+
+        @Test
         void mustHaveCorrectCumulativeStatsAfter() {
             RPGClass adventurer = new Adventurer(1);
 
@@ -244,13 +296,13 @@ public class RPGClassesPackageTest {
         assertEquals("The default class for new player", adventurer.getClassDescription());
 
         assertEquals("Dwarf", dwarf.getClassName());
-        assertEquals("A sturdy and resilient warrior from the mountains.", dwarf.getClassDescription());
+        assertEquals("The Dwarf is a class that excels in alchemy", dwarf.getClassDescription());
 
         assertEquals("Goblin", goblin.getClassName());
         assertEquals("A mischievous creature that thrives in the shadows.", goblin.getClassDescription());
 
         assertEquals("Archer", archer.getClassName());
-        assertEquals("A master of ranged combat, striking from afar.", archer.getClassDescription());
+        assertEquals("The Archer is a class that uses bow and arrows", archer.getClassDescription());
     }
 
 }
