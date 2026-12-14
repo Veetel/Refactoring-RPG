@@ -49,10 +49,10 @@ public class Player {
         this.AvatarClass = avatarClass;
         this.wallet = new Wallet(money);
         this.inventory = inventory;
-        this.abilities = this.AvatarClass.abilitiesPerTypeAndLevel().get(this.AvatarClass.getLevel());
         if(!this.validate()){
             throw new IllegalArgumentException("Player validation failed!");
         }
+        this.abilities = this.AvatarClass.abilitiesPerTypeAndLevel().get(this.AvatarClass.getLevel());
     }
 
     /** @return the avatar class name in the legacy uppercase format */
