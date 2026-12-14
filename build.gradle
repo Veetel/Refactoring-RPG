@@ -1,7 +1,11 @@
 plugins {
     id 'java'
+    id 'application'
     id "jacoco"
     id 'info.solidsoft.pitest' version '1.19.0'
+}
+application {
+    mainClass = 're.forestier.edu.Main'
 }
 
 group = 're.forestier.edu'
