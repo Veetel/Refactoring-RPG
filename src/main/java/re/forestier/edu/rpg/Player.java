@@ -13,7 +13,7 @@ public class Player {
     public String Avatar_name;
     private final RPGClass AvatarClass;
 
-    public Integer money;
+    public Wallet wallet;
 
     public int healthpoints;
     public int currenthealthpoints;
@@ -42,7 +42,7 @@ public class Player {
         this.playerName = playerName;
         this.Avatar_name = avatar_name;
         this.AvatarClass = avatarClass;
-        this.money = money;
+        this.wallet = new Wallet(money);
         this.inventory = inventory;
         this.abilities = this.AvatarClass.abilitiesPerTypeAndLevel().get(this.AvatarClass.getLevel());
     }
@@ -64,7 +64,7 @@ public class Player {
      * @throws IllegalArgumentException if the resulting balance is negative
      */
     public void removeMoney(int amount) {
-        PlayerMoney.removeMoney(this, amount);
+        wallet.removeMoney( amount);
     }
 
     /**
@@ -74,7 +74,7 @@ public class Player {
      * @throws IllegalArgumentException if the amount is negative
      */
     public void addMoney(int amount) {
-        PlayerMoney.addMoney(this, amount);
+        wallet.addMoney(amount);
     }
 
     /**
@@ -147,10 +147,50 @@ public class Player {
             return false;
         }
 
-        int newBalance = Math.addExact(money, item.getValue());
+        int newBalance = Math.addExact(wallet.getAmount(), item.getValue());
         inventory.removeItem(item);
-        money = newBalance;
+        wallet = new Wallet(newBalance);
 
         return true;
     }
+
+        /**
+     * Advances the player's RPG class and refreshes its current abilities.
+     * The player must be at the required level to advance.
+     */
+    private void updateAbilities() {
+        this.abilities = this.AvatarClass.getStats();   
+        this.abilities.values().removeIf(value -> value == 0);
+    }
+    /**
+     * Checks if the player is knocked out (health points are 0).
+     * @return true if the player is knocked out, false otherwise
+     * @throws IllegalArgumentException if the player is null
+     */
+    boolean isKO()throws IllegalArgumentException {
+        return this.healthpoints.isKO();
+    }
+
+    /**
+     * Heals the player to full health.
+     */
+    public void heal() {
+        this.healthpoints.heal();
+    }
+    public int getHealthPoints() {
+        return this.healthpoints.getHP();
+    }
+    public int getMaxHealthPoints() {
+        return this.healthpoints.getMaxHP();
+    }
+
+    public void heal(int amount) {
+        this.healthpoints.heal(amount);
+    }
+
+    public int getAmount() {
+        return this.wallet.getAmount();
+    }
+
+    
 }
