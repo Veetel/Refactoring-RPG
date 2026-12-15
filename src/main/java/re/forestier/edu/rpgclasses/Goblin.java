@@ -20,6 +20,7 @@ public class Goblin extends RPGClass {
         for (int i = 1; i < level; i++) {
             super.levelUp();            
         }
+        setATF(0);
         
     }
     private Goblin() {
